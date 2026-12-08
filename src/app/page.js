@@ -3947,7 +3947,7 @@ export default function Home() {
           <nav className="luxury-header-nav">
             <button 
               type="button" 
-              className={`luxury-nav-pill ${activeTab === 'search' ? 'active' : ''}`}
+              className={`luxury-nav-link ${activeTab === 'search' ? 'active' : ''}`}
               onClick={() => { setActiveTab('search'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
             >
               <HomeIcon size={14} />
@@ -3956,44 +3956,11 @@ export default function Home() {
 
             <button 
               type="button" 
-              className="luxury-nav-link"
-              onClick={() => {
-                setActiveTab('search');
-                const catEl = document.getElementById('popular-collections-section') || document.getElementById('catalog-results-section');
-                if (catEl) catEl.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
-              <span>Seramik Koleksiyonları</span>
-            </button>
-
-            <Link 
-              href="/mekanimda-gor" 
-              className="luxury-nav-link"
-              style={{ textDecoration: 'none' }}
-            >
-              <Sparkles size={14} style={{ color: '#d4af37' }} />
-              <span>AI ile Tasarla</span>
-            </Link>
-
-            <button 
-              type="button" 
               className={`luxury-nav-link ${activeTab === 'studio' ? 'active' : ''}`}
               onClick={() => { setActiveTab('studio'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
             >
-              <Palette size={14} style={{ color: '#d4af37' }} />
+              <Palette size={14} style={{ color: activeTab === 'studio' ? '#ffffff' : '#c69644' }} />
               <span>3D Sanal Stüdyo</span>
-            </button>
-
-            <button 
-              type="button" 
-              className="luxury-nav-link"
-              onClick={() => {
-                setActiveTab('search');
-                const brandsEl = document.getElementById('leading-brands-section');
-                if (brandsEl) brandsEl.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
-              <span>Markalar</span>
             </button>
 
             <button 
@@ -4001,7 +3968,7 @@ export default function Home() {
               className={`luxury-nav-link ${activeTab === 'dealers' ? 'active' : ''}`}
               onClick={() => { setActiveTab('dealers'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
             >
-              <MapPin size={14} style={{ color: '#d4af37' }} />
+              <MapPin size={14} style={{ color: activeTab === 'dealers' ? '#ffffff' : '#c69644' }} />
               <span>Bayi Bul</span>
             </button>
 

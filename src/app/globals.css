@@ -4331,9 +4331,13 @@ button, a, select, input {
 .luxury-header-nav {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
   flex-wrap: nowrap;
   flex-shrink: 1;
+  background: #f8f6f2;
+  padding: 5px 7px;
+  border-radius: 999px;
+  border: 1px solid #ece7dd;
 }
 
 .luxury-header-actions {
@@ -4347,24 +4351,38 @@ button, a, select, input {
 .luxury-nav-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   white-space: nowrap;
   flex-shrink: 0;
   background: transparent;
-  border: none;
-  font-size: 0.81rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.83rem;
   font-weight: 600;
-  color: var(--sb-text-primary, #292824);
+  color: #374151;
   cursor: pointer;
-  padding: 6px 10px;
+  padding: 7px 14px;
+  transition: all 0.18s ease;
 }
 
-.luxury-nav-pill {
-  background: rgba(212, 175, 55, 0.12);
-  border: 1.5px solid #d4af37;
-  color: #926410;
-  border-radius: 9999px;
-  font-weight: 700;
+.luxury-nav-link:hover {
+  background: #ffffff;
+  color: #111827;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.luxury-nav-pill,
+.luxury-nav-link.active {
+  background: linear-gradient(135deg, #c69644 0%, #b08030 100%) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 12px rgba(181, 132, 56, 0.28) !important;
+}
+
+.luxury-nav-pill svg,
+.luxury-nav-link.active svg {
+  color: #ffffff !important;
 }
 
 @media (max-width: 1120px) {
