@@ -4256,3 +4256,131 @@ button, a, select, input {
   }
 }
 
+
+
+/* ==========================================================================
+   CRITICAL SSR HEADER STYLES (Prevents FOUC on initial page load / reload)
+   ========================================================================== */
+.luxury-dark-header {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--sb-border, #E5DED3);
+  padding: 10px 24px;
+  color: var(--sb-text-primary, #292824);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 6px 24px rgba(41, 40, 36, 0.05), 0 1px 3px rgba(41, 40, 36, 0.03);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.luxury-header-inner {
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+.luxury-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.luxury-logo-badge {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #252522 0%, #3A3832 100%);
+  border: 2px solid var(--sb-accent-bronze, #B58B50);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: #F6F3EE;
+}
+
+.luxury-logo-text-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.luxury-logo-title {
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--sb-text-primary, #292824);
+  line-height: 1.1;
+}
+
+.luxury-logo-subtitle {
+  font-size: 0.68rem;
+  color: var(--sb-text-secondary, #77736B);
+  font-weight: 600;
+}
+
+.luxury-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+  flex-shrink: 1;
+}
+
+.luxury-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.luxury-nav-pill,
+.luxury-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--sb-text-primary, #292824);
+  cursor: pointer;
+  padding: 6px 10px;
+}
+
+.luxury-nav-pill {
+  background: rgba(212, 175, 55, 0.12);
+  border: 1.5px solid #d4af37;
+  color: #926410;
+  border-radius: 9999px;
+  font-weight: 700;
+}
+
+@media (max-width: 1120px) {
+  .luxury-dark-header {
+    padding: 8px 14px;
+  }
+  .luxury-header-nav,
+  .luxury-logo-subtitle {
+    display: none !important;
+  }
+  .luxury-logo-badge {
+    width: 34px;
+    height: 34px;
+    font-size: 0.95rem;
+  }
+  .luxury-logo-title {
+    font-size: 1.1rem;
+  }
+}

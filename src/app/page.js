@@ -8289,115 +8289,95 @@ export default function Home() {
 
 
       {/* Premium Modern Footer Section */}
-      <footer className="site-footer">
-        <div className="footer-grid">
-          
-          {/* Column 1: Brand Intro & Info */}
-          <div className="footer-col brand-col">
-            <div className="footer-logo" onClick={() => setActiveTab('search')}>
+      <footer
+        className="site-footer"
+        style={{
+          padding: '36px 24px 22px',
+          marginTop: '36px'
+        }}
+      >
+        <div
+          style={{
+            maxWidth: '1280px',
+            margin: '0 auto',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
+            gap: '24px',
+            paddingBottom: '22px',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.08)'
+          }}
+        >
+          {/* Brand */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div className="footer-logo" onClick={() => setActiveTab('search')} style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
               <div className="logo-icon">SB</div>
-              <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <span className="logo-text">Seramik<span style={{ color: 'var(--accent-gold)' }}>Bak</span></span>
-                <span style={{ fontSize: '0.62rem', letterSpacing: '0.12em', color: '#94a3b8', textTransform: 'uppercase', fontWeight: '700' }}>Uluslararası Seramik Platformu</span>
-              </div>
+              <span className="logo-text">Seramik<span style={{ color: 'var(--accent-gold)' }}>Bak</span></span>
             </div>
-            <p className="footer-tagline">
-              Türkiye&apos;nin öncü seramik, 3D görselleştirme ve showroom ekosistemi. 40+ üretici markanın koleksiyonlarını canlı deneyin, en yakın yetkili bayilerden anında teklif alın.
+            <p style={{ fontSize: '0.78rem', lineHeight: '1.55', color: '#94a3b8', margin: 0, maxWidth: '280px' }}>
+              Türkiye&apos;nin seramik arama, 3D görselleştirme ve yetkili bayi teklif platformu.
             </p>
-            <div className="footer-socials">
-              <Link href="/" className="social-icon-btn" title="Ana Sayfa"><Globe size={15} /></Link>
-              <a href="mailto:destek@seramikbak.com" className="social-icon-btn" title="E-Posta Gönder"><Mail size={15} /></a>
-              <a href="tel:08501234567" className="social-icon-btn" title="Müşteri Hizmetleri Ara"><Phone size={15} /></a>
-              <a href="https://wa.me/908501234567" target="_blank" rel="noopener noreferrer" className="social-icon-btn" title="WhatsApp Destek Hattı"><MessageSquare size={15} /></a>
+            <div className="footer-socials" style={{ marginTop: '2px' }}>
+              <a href="mailto:destek@seramikbak.com" className="social-icon-btn" title="E-Posta"><Mail size={14} /></a>
+              <a href="tel:08501234567" className="social-icon-btn" title="Telefon"><Phone size={14} /></a>
+              <a href="https://wa.me/908501234567" target="_blank" rel="noopener noreferrer" className="social-icon-btn" title="WhatsApp"><MessageSquare size={14} /></a>
             </div>
           </div>
 
-          {/* Column 2: Seramik Kategorileri */}
+          {/* Keşfet */}
           <div className="footer-col">
-            <h4>Seramik Kategorileri</h4>
-            <ul>
-              <li><a href="#" onClick={(e) => { e.preventDefault(); handleTagClick('Mermer Görünümlü', 'style', 'Mermer'); }}>Mermer Görünümlü</a></li>
-              <li><a href="#" onClick={(e) => { e.preventDefault(); handleTagClick('Beton Görünümlü', 'style', 'Beton'); }}>Beton Görünümlü</a></li>
-              <li><a href="#" onClick={(e) => { e.preventDefault(); handleTagClick('Ahşap Görünümlü', 'style', 'Ahşap'); }}>Ahşap Görünümlü</a></li>
-              <li><a href="#" onClick={(e) => { e.preventDefault(); handleTagClick('Traverten', 'style', 'Traverten'); }}>Traverten Seramikler</a></li>
-              <li><a href="#" onClick={(e) => { e.preventDefault(); handleTagClick('60x120', 'size', '60x120'); }}>Büyük Ebat Porselen</a></li>
-              <li><a href="#" onClick={(e) => { e.preventDefault(); handleTagClick('Dekor', 'style', 'Dekor'); }}>Dekoratif Seramikler</a></li>
-            </ul>
-          </div>
-
-          {/* Column 3: Popüler Seramik Markaları */}
-          <div className="footer-col">
-            <h4>Markalar</h4>
-            <ul>
-              {brands.slice(0, 6).map(brand => (
-                <li key={brand.id}>
-                  <a href="#" onClick={(e) => { e.preventDefault(); setSelectedBrand(brand.id); setTimeout(() => catalogSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); }}>
-                    {brand.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 4: Portallar & Çözümler */}
-          <div className="footer-col">
-            <h4>Portallar &amp; Çözümler</h4>
-            <ul>
-              <li><Link href="/mekanimda-gor">AI ile Mekânımı Tasarla</Link></li>
+            <h4 style={{ marginBottom: '10px', fontSize: '0.82rem' }}>Keşfet</h4>
+            <ul style={{ gap: '6px', fontSize: '0.8rem' }}>
               <li><a href="#" onClick={(e) => { e.preventDefault(); setActiveTab('studio'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>3D Sanal Stüdyo</a></li>
-              <li><Link href="/bayiler">Bayi Bulucu</Link></li>
-              <li>
-                <Link href="/mimar" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#d4af37', fontWeight: '700' }}>
-                  <span>Mimar Portalı</span>
-                  <span style={{ fontSize: '0.62rem', background: 'rgba(212,175,55,0.18)', border: '1px solid rgba(212,175,55,0.3)', padding: '1px 6px', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>PRO</span>
-                </Link>
-              </li>
-              <li><Link href="/bayi">Bayi Portalı</Link></li>
-              <li><Link href="/marka">Marka Portalı</Link></li>
+              <li><Link href="/mekanimda-gor">AI ile Mekânımı Tasarla</Link></li>
+              <li><Link href="/bayiler">Yetkili Bayiler</Link></li>
+              <li><Link href="/outlet">Outlet &amp; Fırsatlar</Link></li>
             </ul>
           </div>
 
-          {/* Column 5: Kurumsal & Destek */}
+          {/* Portallar */}
           <div className="footer-col">
-            <h4>Kurumsal &amp; Destek</h4>
-            <ul>
+            <h4 style={{ marginBottom: '10px', fontSize: '0.82rem' }}>Portallar</h4>
+            <ul style={{ gap: '6px', fontSize: '0.8rem' }}>
+              <li><Link href="/bayi">Bayi Portalı</Link></li>
+              <li><Link href="/marka">Marka Portalı (Ücretsiz)</Link></li>
+              <li><Link href="/mimar">Mimar Portalı</Link></li>
+              <li><Link href="/proje-talep">Proje Teklif Talebi</Link></li>
+            </ul>
+          </div>
+
+          {/* Kurumsal */}
+          <div className="footer-col">
+            <h4 style={{ marginBottom: '10px', fontSize: '0.82rem' }}>Kurumsal &amp; Yasal</h4>
+            <ul style={{ gap: '6px', fontSize: '0.8rem' }}>
               <li><Link href="/hakkimizda">Hakkımızda</Link></li>
               <li><Link href="/iletisim">İletişim</Link></li>
-              <li><Link href="/iletisim#sss">Sıkça Sorulan Sorular</Link></li>
-              <li><Link href="/yasal?tab=kvkk">KVKK</Link></li>
-              <li><Link href="/yasal?tab=gizlilik">Gizlilik</Link></li>
+              <li><Link href="/yasal?tab=kvkk">KVKK &amp; Gizlilik</Link></li>
               <li><Link href="/yasal?tab=kullanim">Kullanım Koşulları</Link></li>
               <li><Link href="/yasal/hak-ihlali-bildirimi">Hak İhlali Bildirimi</Link></li>
             </ul>
           </div>
-
         </div>
 
-        {/* Trademark & Independent Platform Notice */}
-        <div className="footer-disclaimer-notice">
-          <div className="disclaimer-badge">
-            <span className="disclaimer-icon">⚖️</span>
-            <p>
-              <strong>Marka ve Bağımsızlık Bildirimi:</strong> Sitede ve dijital kataloglarda yer alan tüm üretici marka adları, şirket logoları, model serileri ve tescilli ticari markalar ilgili üretici hak sahiplerine aittir. SeramikBak, 6769 sayılı Sınai Mülkiyet Kanunu m. 7/5 uyarınca dürüstçe ve tasviri kullanım kapsamında bağımsız bir dijital tanıtım, sergi, karşılaştırma ve 3D görselleştirme teknolojisi platformudur; adı geçen markalarla doğrudan veya resmi bir ortaklık, distribütörlük ya da temsilcilik bağı bulunmamaktadır. Ürün görsellerinin hakları ilgili hak sahiplerine aittir; hak sahibiyseniz içeriğin kaldırılması veya düzeltilmesi için <Link href="/yasal/hak-ihlali-bildirimi" style={{ color: '#d4af37', textDecoration: 'underline' }}>hak ihlali bildirimi</Link> yapabilirsiniz.
-            </p>
-          </div>
-        </div>
-
-        {/* Footer Bottom Bar */}
-        <div className="footer-bottom">
-          <div className="footer-bottom-left">
-            <p>© 2026 SeramikBak Global A.Ş. Tüm hakları saklıdır. Türkiye&apos;nin Uluslararası Seramik Ekosistemi.</p>
-          </div>
-          <div className="footer-bottom-badges">
-            <span className="footer-security-tag">
-              <ShieldCheck size={13} style={{ color: '#10b981' }} />
-              <span>256-Bit SSL Güvenli Bağlantı</span>
-            </span>
-            <span className="footer-security-tag">
-              <CheckCircle size={13} style={{ color: '#d4af37' }} />
-              <span>81 İl Yetkili Bayi Ağı</span>
-            </span>
-          </div>
+        {/* Compact Bottom Legal & Copyright Bar */}
+        <div
+          style={{
+            maxWidth: '1280px',
+            margin: '16px auto 0',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '10px',
+            fontSize: '0.73rem',
+            color: '#94a3b8',
+            lineHeight: '1.5'
+          }}
+        >
+          <span>© 2026 SeramikBak. Tüm hakları saklıdır.</span>
+          <span style={{ maxWidth: '760px' }}>
+            Marka adları, logolar ve ürün görselleri ilgili hak sahiplerine aittir; SeramikBak bağımsız bir platformdur. Hak ihlali için{' '}
+            <Link href="/yasal/hak-ihlali-bildirimi" style={{ color: '#d4af37', textDecoration: 'underline' }}>bildirim formu</Link>.
+          </span>
         </div>
       </footer>
 
