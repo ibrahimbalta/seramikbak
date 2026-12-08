@@ -112,39 +112,42 @@ export async function POST(request) {
       where: { brandId: brand.id }
     });
 
+    const expiresAt = new Date();
+    expiresAt.setFullYear(expiresAt.getFullYear() + 10);
+
     if (existingConfig) {
       await prisma.saaSConfig.update({
         where: { id: existingConfig.id },
         data: {
-          pendingPlan: 'ENTERPRISE_GLOBAL_EXPORTS',
-          pendingStatus: 'PENDING_APPROVAL',
-          status: existingConfig.status === 'ACTIVE' ? 'ACTIVE' : 'PENDING_APPROVAL',
+          plan: 'ENTERPRISE',
+          status: 'ACTIVE',
+          expiresAt,
+          pendingPlan: null,
+          pendingStatus: null,
           paymentSender: contactPerson,
           paymentDate: paymentDateStr,
-          paymentNote: formattedPaymentNote
+          paymentNote: `[Ücretsiz Full Paket] ${formattedPaymentNote}`
         }
       });
     } else {
-      const expiresAt = new Date();
-      expiresAt.setFullYear(expiresAt.getFullYear() + 1);
       await prisma.saaSConfig.create({
         data: {
           brandId: brand.id,
-          plan: 'ENTERPRISE_GLOBAL_EXPORTS',
-          status: 'PENDING_APPROVAL',
-          expiresAt: expiresAt,
+          plan: 'ENTERPRISE',
+          status: 'ACTIVE',
+          expiresAt,
           paymentSender: contactPerson,
           paymentDate: paymentDateStr,
-          paymentNote: formattedPaymentNote
+          paymentNote: `[Ücretsiz Full Paket] ${formattedPaymentNote}`
         }
       });
     }
 
-    console.log(`[POST /api/brands] Brand application saved for ${brand.name}`);
+    console.log(`[POST /api/brands] Brand application saved (Free Full Package) for ${brand.name}`);
 
     return NextResponse.json({
       success: true,
-      message: 'Marka katılım başvurunuz başarıyla alındı. Müşteri temsilcimiz 24 saat içinde sizinle iletişime geçecektir.',
+      message: 'Marka kaydınız Ücretsiz Full Paket ile alındı! Müşteri temsilcimiz giriş bilgilerinizi iletmek üzere en kısa sürede sizinle iletişime geçecektir.',
       brandId: brand.id
     });
   } catch (error) {

@@ -58,14 +58,13 @@ export async function POST(request) {
       });
     }
 
-    const durationMonths = 12;
     const expiresAt = new Date();
-    expiresAt.setMonth(expiresAt.getMonth() + durationMonths);
+    expiresAt.setFullYear(expiresAt.getFullYear() + 10);
 
-    const formattedPaymentNote = `Yetkili: ${contactPerson} | E-posta: ${email} | Tel: ${phone} | Koleksiyon: ${collectionCount} | Not: ${note}`;
+    const formattedPaymentNote = `[Ücretsiz Full Paket] Yetkili: ${contactPerson} | E-posta: ${email} | Tel: ${phone} | Koleksiyon: ${collectionCount} | Not: ${note}`;
     const paymentDateStr = new Date().toISOString().split('T')[0];
 
-    // 2. Find existing SaaSConfig for this brand or create a new one
+    // 2. Find existing SaaSConfig for this brand or create a new active Free Full Package config
     const existingConfig = await prisma.saaSConfig.findFirst({
       where: { brandId: brand.id }
     });
@@ -75,9 +74,11 @@ export async function POST(request) {
       saas = await prisma.saaSConfig.update({
         where: { id: existingConfig.id },
         data: {
-          pendingPlan: plan,
-          pendingStatus: 'PENDING_APPROVAL',
-          status: existingConfig.status === 'ACTIVE' ? 'ACTIVE' : 'PENDING_APPROVAL',
+          plan: 'ENTERPRISE',
+          status: 'ACTIVE',
+          expiresAt,
+          pendingPlan: null,
+          pendingStatus: null,
           paymentSender: contactPerson,
           paymentDate: paymentDateStr,
           paymentNote: formattedPaymentNote
@@ -87,9 +88,9 @@ export async function POST(request) {
       saas = await prisma.saaSConfig.create({
         data: {
           brandId: brand.id,
-          plan: plan,
-          status: 'PENDING_APPROVAL',
-          expiresAt: expiresAt,
+          plan: 'ENTERPRISE',
+          status: 'ACTIVE',
+          expiresAt,
           paymentSender: contactPerson,
           paymentDate: paymentDateStr,
           paymentNote: formattedPaymentNote
@@ -97,11 +98,11 @@ export async function POST(request) {
       });
     }
 
-    console.log(`[B2B Marka Katılım Başvurusu Alındı] Marka: ${brand.name} (${brand.id}) -> Yetkili: ${contactPerson} (${email})`);
+    console.log(`[B2B Marka Katılım Başvurusu Alındı - Ücretsiz Full Paket] Marka: ${brand.name} (${brand.id}) -> Yetkili: ${contactPerson} (${email})`);
 
     return NextResponse.json({
       success: true,
-      message: 'Marka katılım başvurunuz başarıyla veritabanına kaydedildi! Müşteri temsilcimiz 24 saat içinde sizinle iletişime geçecektir.',
+      message: 'Marka kaydınız Ücretsiz Full Paket ile alındı! Müşteri temsilcimiz 24 saat içinde sizinle iletişime geçecektir.',
       saasId: saas.id,
       brandId: brand.id
     });

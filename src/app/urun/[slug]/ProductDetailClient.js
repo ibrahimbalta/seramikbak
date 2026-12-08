@@ -27,6 +27,7 @@ import {
   CheckCircle
 } from 'lucide-react';
 import { slugify } from '@/lib/slugify';
+import BrandDisclaimer from '@/components/legal/BrandDisclaimer';
 import { generateTilePreview, loadImage } from '@/components/TilePerspectiveEngine';
 
 const RoomRenovationModal = dynamic(() => import('@/components/RoomRenovationModal'), { ssr: false });
@@ -1045,6 +1046,8 @@ export default function ProductDetailClient({ product, relatedProducts = [], aut
           )}
 
         </section>
+
+        <BrandDisclaimer brandName={product.brand?.name} productName={product.name} style={{ padding: '14px 18px' }} />
 
       </main>
 

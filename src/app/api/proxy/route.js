@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+﻿import { NextResponse } from 'next/server';
 import dns from 'node:dns';
 import net from 'node:net';
 
@@ -63,6 +63,45 @@ function isPrivateOrLocalHost(hostname) {
   return false;
 }
 
+// Only these hosts (and their subdomains) may be fetched through the proxy.
+// Own storage + official brand domains/CDNs. Third-party retailers, search-engine
+// thumbnails, etc. are intentionally NOT allowed.
+// Extra hosts can be added without a deploy via PROXY_ALLOWED_HOSTS="a.com,b.com".
+const DEFAULT_ALLOWED_HOSTS = [
+  // own storage
+  'supabase.co',
+  'public.blob.vercel-storage.com',
+  // official brand domains / CDNs
+  'bienseramik.b-cdn.net',
+  'bienseramik.com.tr',
+  'egeseramik.com',
+  'ngkutahyaseramik.com.tr',
+  'hititseramik.com.tr',
+  'quagranite.b-cdn.net',
+  'yurtbayseramik.com',
+  'img-salsify.mncdn.com',
+  'usakseramik.com',
+  'termalseramik.com.tr',
+  'graniser.com.tr',
+  'seranit.com.tr',
+  'seramiksan.com',
+  'decovita.com.tr',
+  'vitra.com.tr',
+];
+
+const ALLOWED_HOSTS = [
+  ...DEFAULT_ALLOWED_HOSTS,
+  ...(process.env.PROXY_ALLOWED_HOSTS || '')
+    .split(',')
+    .map((h) => h.trim().toLowerCase())
+    .filter(Boolean),
+];
+
+function isAllowedHost(hostname) {
+  const host = (hostname || '').toLowerCase().replace(/\.$/, '');
+  return ALLOWED_HOSTS.some((d) => host === d || host.endsWith(`.${d}`));
+}
+
 export async function GET(request) {
   const { searchParams } = new URL(request.url);
   const url = searchParams.get('url');
@@ -88,13 +127,20 @@ export async function GET(request) {
     return new NextResponse('Unsupported protocol', { status: 400 });
   }
 
+  const ownHost = new URL(request.url).hostname;
+  const isPermittedHost = (h) => h === ownHost || isAllowedHost(h);
+
+  // 1b. Host allowlist â€” the proxy is not an open relay for arbitrary sites
+  if (!isPermittedHost(parsedUrl.hostname)) {
+    return new NextResponse('Host not allowed', { status: 403 });
+  }
+
   const cacheKey = parsedUrl.toString();
   const cached = getCachedProxyEntry(cacheKey);
   if (cached) {
     return new NextResponse(cached.buffer, {
       headers: {
         'Content-Type': cached.contentType,
-        'Access-Control-Allow-Origin': '*',
         'Cache-Control': 'public, max-age=604800, s-maxage=604800, stale-while-revalidate=86400',
         'X-Content-Type-Options': 'nosniff',
         'X-Proxy-Cache': 'HIT'
@@ -106,6 +152,9 @@ export async function GET(request) {
   async function assertSafeTarget(targetUrlObj) {
     if (targetUrlObj.protocol !== 'http:' && targetUrlObj.protocol !== 'https:') {
       return { ok: false, status: 400, msg: 'Unsupported protocol' };
+    }
+    if (!isPermittedHost(targetUrlObj.hostname)) {
+      return { ok: false, status: 403, msg: 'Host not allowed' };
     }
     if (isPrivateOrLocalHost(targetUrlObj.hostname)) {
       return { ok: false, status: 403, msg: 'Forbidden target host' };
@@ -145,10 +194,11 @@ export async function GET(request) {
       res = await fetch(currentUrl.toString(), {
         signal: controller.signal,
         redirect: 'manual',
+        // Identify honestly; no browser impersonation and no Referer spoofing
+        // (spoofing the target's own origin would bypass hotlink protection).
         headers: {
-          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-          'Accept': 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8',
-          'Referer': `${currentUrl.origin}/`
+          'User-Agent': 'SeramikBakImageProxy/1.0 (+https://www.seramikbak.com/yasal/hak-ihlali-bildirimi)',
+          'Accept': 'image/avif,image/webp,image/png,image/jpeg,image/*;q=0.8'
         }
       });
 
@@ -200,7 +250,6 @@ export async function GET(request) {
     return new NextResponse(buffer, {
       headers: {
         'Content-Type': contentType,
-        'Access-Control-Allow-Origin': '*',
         'Cache-Control': 'public, max-age=604800, s-maxage=604800, stale-while-revalidate=86400',
         'X-Content-Type-Options': 'nosniff',
         'X-Proxy-Cache': 'MISS'

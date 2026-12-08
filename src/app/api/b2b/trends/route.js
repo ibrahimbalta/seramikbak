@@ -46,12 +46,8 @@ export async function GET(request) {
       );
     }
 
-    const saas = await prisma.saaSConfig.findFirst({
-      where: { brandId },
-      orderBy: { expiresAt: 'desc' }
-    });
-
-    const currentPlan = saas?.plan || 'ENTERPRISE';
+    // All registered brands receive Full Package (ENTERPRISE) free of charge
+    const currentPlan = 'ENTERPRISE';
 
     // 2. Fetch ONLY 100% REAL analytics logs over the last 30 days
     const thirtyDaysAgo = new Date();

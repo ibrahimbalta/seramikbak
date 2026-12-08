@@ -20,6 +20,7 @@ import {
   Box
 } from 'lucide-react';
 import { slugify } from '@/lib/slugify';
+import BrandDisclaimer from '@/components/legal/BrandDisclaimer';
 import { resolveBrandLogo } from '@/lib/brandLogos';
 import TileVisualPreview from '@/components/TileVisualPreview';
 
@@ -580,6 +581,8 @@ export default function BrandShowcaseClient({ brand, products = [], dealers = []
             </div>
           )}
         </section>
+
+        <BrandDisclaimer brandName={brand.name} />
 
       </main>
     </div>

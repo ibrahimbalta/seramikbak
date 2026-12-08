@@ -125,19 +125,8 @@ export async function GET(request) {
         return NextResponse.json({ error: 'Marka bulunamadı.' }, { status: 404 });
       }
 
-      // Fetch active brand SaaS config
-      const brandSaas = await prisma.saaSConfig.findFirst({
-        where: {
-          brandId: brandId,
-          status: 'ACTIVE',
-          expiresAt: { gt: new Date() }
-        },
-        orderBy: { expiresAt: 'desc' }
-      });
-
-      if (brandSaas) {
-        userPlan = brandSaas.plan; // BASIC, PRO, ENTERPRISE
-      }
+      // All registered brands receive Full Package (ENTERPRISE) access for free
+      userPlan = 'ENTERPRISE';
     }
 
     // Process and filter/mask projects based on SaaS plans

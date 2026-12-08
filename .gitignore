@@ -51,3 +51,6 @@ scratch/
 */.venv/
 **/__pycache__/
 *.pyc
+
+# DB cleanup backups (may contain third-party URLs)
+scripts/ingestion/backups/

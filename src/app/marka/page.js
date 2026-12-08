@@ -278,16 +278,8 @@ export default function BrandPortalPage() {
   const [editingDekontMap, setEditingDekontMap] = useState({});
   const [savingDekontId, setSavingDekontId] = useState(null);
 
-  // SaaS Payment States
+  // Bank Transfer Details (used for optional paid Ad Campaigns & Podium Auctions)
   const [bankDetails, setBankDetails] = useState({ bank_name: '', bank_recipient: '', bank_iban: '' });
-  const [showPaymentModal, setShowPaymentModal] = useState(false);
-  const [selectedPaymentPlan, setSelectedPaymentPlan] = useState('PRO');
-  const [paymentSenderName, setPaymentSenderName] = useState('');
-  const [paymentDate, setPaymentDate] = useState('');
-  const [paymentNote, setPaymentNote] = useState('');
-  const [paymentLoading, setPaymentLoading] = useState(false);
-  const [paymentSuccess, setPaymentSuccess] = useState('');
-  const [paymentError, setPaymentError] = useState('');
 
   // Brand Outlet States
   const [brandOutletListings, setBrandOutletListings] = useState([]);
@@ -305,10 +297,6 @@ export default function BrandPortalPage() {
   const [brandOutletProductId, setBrandOutletProductId] = useState('');
   const [brandOutletSuccess, setBrandOutletSuccess] = useState('');
   const [brandOutletError, setBrandOutletError] = useState('');
-
-  const hasPending = b2bStats?.saas?.status === 'PENDING_APPROVAL' || b2bStats?.saas?.pendingStatus === 'PENDING_APPROVAL';
-  const requestedPlan = b2bStats?.saas?.status === 'PENDING_APPROVAL' ? b2bStats.saas.plan : (b2bStats?.saas?.pendingStatus === 'PENDING_APPROVAL' ? b2bStats.saas.pendingPlan : null);
-  const isRejected = b2bStats?.saas?.status === 'REJECTED' || b2bStats?.saas?.pendingStatus === 'REJECTED';
 
   // Inactivity / Auto-Logout states (15 min inactivity limit)
   const INACTIVITY_TIMEOUT_MS = 15 * 60 * 1000;
@@ -1026,47 +1014,6 @@ export default function BrandPortalPage() {
     }
   };
 
-  const handleSendPaymentNotification = async (e) => {
-    e.preventDefault();
-    setPaymentLoading(true);
-    setPaymentSuccess('');
-    setPaymentError('');
-
-    try {
-      const response = await fetch('/api/brands/saas-request', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          brandId: brandInfo.id,
-          plan: selectedPaymentPlan,
-          paymentSender: paymentSenderName,
-          paymentDate: paymentDate,
-          paymentNote: paymentNote
-        })
-      });
-
-      const result = await response.json();
-      if (response.ok && result.success) {
-        setPaymentSuccess(`Ödeme bildiriminiz başarıyla iletildi. Talebiniz admin onayına gönderilmiştir.`);
-        fetchB2bStats(brandInfo.id);
-        setTimeout(() => {
-          setShowPaymentModal(false);
-          setPaymentSuccess('');
-          setPaymentSenderName('');
-          setPaymentDate('');
-          setPaymentNote('');
-        }, 3000);
-      } else {
-        setPaymentError(result.error || 'Ödeme bildirimi gönderilemedi.');
-      }
-    } catch (err) {
-      setPaymentError('Bağlantı hatası.');
-      console.error(err);
-    } finally {
-      setPaymentLoading(false);
-    }
-  };
-
   const handleB2bBidSubmit = async (e) => {
     e.preventDefault();
     if (!biddingProject || !bidProduct || !bidPrice) return;
@@ -1445,6 +1392,17 @@ export default function BrandPortalPage() {
           {/* TAB 2: BRAND REGISTER / APPLICATION FORM */}
           {registerTab === 'register' && (
             <form onSubmit={handleBrandRegister} className="register-form" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <div style={{
+                background: 'linear-gradient(135deg, rgba(179, 142, 71, 0.08) 0%, rgba(212, 175, 55, 0.14) 100%)',
+                border: '1px solid rgba(179, 142, 71, 0.3)',
+                borderRadius: '12px',
+                padding: '12px 16px',
+                fontSize: '0.8rem',
+                color: '#334155',
+                lineHeight: 1.5
+              }}>
+                <strong style={{ color: '#0f172a' }}>Ücretsiz Full Paket Marka Üyeliği:</strong> Kayıt olan tüm üretici markalar katalog, 3D stüdyo, pazar analitiği, bayi ağı ve B2B proje taleplerinin tamamına ücretsiz erişir. Yalnızca vitrin veya podyum reklamı vermek isterseniz ücretlendirilir.
+              </div>
               {regError && (
                 <div style={{
                   background: '#fef2f2',
@@ -1704,7 +1662,7 @@ export default function BrandPortalPage() {
 }
 
   const { linePath, areaPath, maxVal, points } = generateChartPaths();
-  const currentPlan = b2bStats?.saas?.plan || 'BASIC';
+  const currentPlan = 'ENTERPRISE';
 
   // 2. MAIN LOGGED-IN PORTAL LAYOUT (Sidebar Layout)
   return (
@@ -1761,8 +1719,7 @@ export default function BrandPortalPage() {
             label: 'TİCARİ YÖNETİM',
             items: [
               { id: 'campaigns', label: 'Reklam Yönetimi', icon: <Megaphone size={17} /> },
-              { id: 'outlet', label: 'Outlet & Seri Sonu', icon: <Tag size={17} /> },
-              { id: 'saas', label: 'Lisans & Ödemeler', icon: <CreditCard size={17} /> }
+              { id: 'outlet', label: 'Outlet & Seri Sonu', icon: <Tag size={17} /> }
             ]
           }
         ];
@@ -1774,7 +1731,7 @@ export default function BrandPortalPage() {
             entityName={brandInfo?.name || 'Marka Portalı'}
             entitySubtitle="Marka Merkezi"
             entityLogoUrl={resolvedBrandLogo.url}
-            planLabel={`${currentPlan} ÜYE`}
+            planLabel="ÜCRETSİZ FULL PAKET"
             groups={brandMenuGroups}
             activeTab={activePortalTab}
             onSelectTab={(tabId) => {
@@ -1868,8 +1825,7 @@ export default function BrandPortalPage() {
             'b2b-projects': { group: 'Bayi ve Proje', title: 'B2B Proje Talepleri', desc: 'İnşaat, otel ve mimari proje ihale taleplerine teklif verin.' },
             dealers: { group: 'Bayi ve Proje', title: 'Bayi Ağı Yönetimi', desc: 'Yetkili satış noktalarınızı ve showroom performanslarını izleyin.' },
             campaigns: { group: 'Ticari Yönetim', title: 'Reklam Yönetimi', desc: 'Vitrin ve öne çıkan ürün kampanyalarınızı yönetin.' },
-            outlet: { group: 'Ticari Yönetim', title: 'Outlet & Seri Sonu', desc: 'Fabrika çıkışı seri sonu ve proje fazlası stoklarınızı listeleyin.' },
-            saas: { group: 'Ticari Yönetim', title: 'Lisans & Ödemeler', desc: 'Abonelik paketi, fatura ve lisans yenileme yönetimi.' }
+            outlet: { group: 'Ticari Yönetim', title: 'Outlet & Seri Sonu', desc: 'Fabrika çıkışı seri sonu ve proje fazlası stoklarınızı listeleyin.' }
           };
           const currentMeta = tabMeta[activePortalTab] || tabMeta.dashboard;
           const brandNotifications = [
@@ -1908,8 +1864,7 @@ export default function BrandPortalPage() {
               onSelectNotification={(n) => {
                 if (n.tab) setActivePortalTab(n.tab);
               }}
-              licenseExpiresAt={b2bStats?.saas?.expiresAt}
-              planLabel={`${currentPlan} PLAN`}
+              planLabel="ÜCRETSİZ FULL PAKET"
               userName={brandInfo?.name}
               onLogout={handleLogout}
               isMobile={isMobile}
@@ -1943,48 +1898,6 @@ export default function BrandPortalPage() {
             </div>
           ) : (
             <>
-              {requestedPlan && (
-                <div style={{
-                  background: '#fffbeb',
-                  border: '1px solid #fde047',
-                  borderRadius: '12px',
-                  padding: '16px 20px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '12px',
-                  color: '#b45309',
-                  fontSize: '0.85rem',
-                  fontWeight: '600',
-                  marginBottom: '24px'
-                }}>
-                  <Loader2 size={18} className="animate-spin" style={{ color: '#d97706', flexShrink: 0 }} />
-                  <div>
-                    <strong>⏱️ Abonelik Yükseltme Onay Bekliyor:</strong> {requestedPlan} paket geçiş talebiniz alınmıştır. Gönderilen banka havaleniz doğrulandıktan sonra admin tarafından aktif edilecektir.
-                  </div>
-                </div>
-              )}
-
-              {isRejected && (
-                <div style={{
-                  background: '#fef2f2',
-                  border: '1px solid #fca5a5',
-                  borderRadius: '12px',
-                  padding: '16px 20px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '12px',
-                  color: '#991b1b',
-                  fontSize: '0.85rem',
-                  fontWeight: '600',
-                  marginBottom: '24px'
-                }}>
-                  <AlertCircle size={18} style={{ color: '#991b1b', flexShrink: 0 }} />
-                  <div>
-                    <strong>❌ Talebiniz Reddedildi:</strong> {b2bStats?.saas?.pendingPlan || b2bStats?.saas?.plan} abonelik talebiniz doğrulanırken bir sorun oluştu ve admin tarafından onaylanmadı.
-                  </div>
-                </div>
-              )}
-
               {/* -------------------- TAB 1: DASHBOARD -------------------- */}
               {activePortalTab === 'dashboard' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '16px' : '22px' }}>
@@ -2621,7 +2534,7 @@ export default function BrandPortalPage() {
                     title="Pazar Payı ve Marka Konumu"
                     subtitle="SeramikBak pazar yeri genelinde markanızın gerçek görüntülenme payı."
                     sharePercent={Number(b2bStats.summary?.marketShare || 0)}
-                    rankLabel={b2bStats.summary?.marketRank ? `#${b2bStats.summary.marketRank} Marka Sıralaması` : `${currentPlan} Paket Üyeliği`}
+                    rankLabel={b2bStats.summary?.marketRank ? `#${b2bStats.summary.marketRank} Marka Sıralaması` : 'Ücretsiz Full Paket'}
                     rankSubLabel={`${brandProducts.length} ürün • ${dealers.length} yetkili bayi`}
                     categories={[
                       { label: 'Aktif Ürün Kapsamı', percent: brandProducts.length > 0 ? Math.round((brandProducts.filter((p) => p.isActive !== false).length / brandProducts.length) * 100) : 0, color: '#C6A04A' },
@@ -3101,7 +3014,7 @@ export default function BrandPortalPage() {
                       fontSize: '0.75rem',
                       fontWeight: '700'
                     }}>
-                      Lisans Paketiniz: {currentPlan}
+                      Lisans Paketiniz: Ücretsiz Full Paket
                     </div>
                   </div>
 
@@ -3118,8 +3031,6 @@ export default function BrandPortalPage() {
                       </div>
                     ) : (
                       projects.map(proj => {
-                        const isLocked = proj.isLocked;
-                        const isMasked = proj.isMasked;
                         const hasAlreadyBid = bids.some(b => b.projectId === proj.id);
 
                         return (
@@ -3188,26 +3099,15 @@ export default function BrandPortalPage() {
                                 </div>
                               </div>
 
-                              {/* Contact info (Masked or open) */}
+                              {/* Contact info (Always open for registered brands - Free Full Package) */}
                               <div>
                                 <h5 style={{ fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase', color: '#94a3b8', margin: '0 0 8px 0', letterSpacing: '0.05em' }}>İnşaat Sahibi & İletişim</h5>
-                                {isMasked ? (
-                                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '0.82rem', color: '#475569' }}>
-                                    <div>Firma: <strong style={{ filter: 'blur(3.5px)', userSelect: 'none' }}>{proj.companyName}</strong></div>
-                                    <div>Yetkili: <strong style={{ filter: 'blur(3.5px)', userSelect: 'none' }}>{proj.contactName}</strong></div>
-                                    <div>Telefon: <strong style={{ filter: 'blur(3.5px)', userSelect: 'none' }}>{proj.contactPhone}</strong></div>
-                                    <div style={{ fontSize: '0.7rem', color: '#ca8a04', fontWeight: '700', marginTop: '4px', background: '#fef9c3', padding: '4px 8px', borderRadius: '6px' }}>
-                                      ⚠️ Firma detayları ve doğrudan telefon numaraları için lisansınızı ENTERPRISE pakete yükseltin.
-                                    </div>
-                                  </div>
-                                ) : (
-                                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '0.82rem', color: '#334155' }}>
-                                    <div>Firma: <strong style={{ color: '#111' }}>{proj.companyName}</strong></div>
-                                    <div>Yetkili: <strong>{proj.contactName}</strong></div>
-                                    <div>Telefon: <a href={`tel:${proj.contactPhone}`} style={{ color: '#2563eb', textDecoration: 'none', fontWeight: '700' }}>{proj.contactPhone}</a></div>
-                                    <div>E-posta: <a href={`mailto:${proj.contactEmail}`} style={{ color: '#64748b' }}>{proj.contactEmail}</a></div>
-                                  </div>
-                                )}
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '0.82rem', color: '#334155' }}>
+                                  <div>Firma: <strong style={{ color: '#111' }}>{proj.companyName}</strong></div>
+                                  <div>Yetkili: <strong>{proj.contactName}</strong></div>
+                                  <div>Telefon: <a href={`tel:${proj.contactPhone}`} style={{ color: '#2563eb', textDecoration: 'none', fontWeight: '700' }}>{proj.contactPhone}</a></div>
+                                  <div>E-posta: <a href={`mailto:${proj.contactEmail}`} style={{ color: '#64748b' }}>{proj.contactEmail}</a></div>
+                                </div>
                               </div>
                             </div>
 
@@ -3219,8 +3119,7 @@ export default function BrandPortalPage() {
                             )}
 
                             {/* Bidding buttons */}
-                            {!isLocked && (
-                              <div style={{ borderTop: '1px solid #f1f5f9', paddingTop: '14px', display: 'flex', justifyContent: 'flex-end' }}>
+                            <div style={{ borderTop: '1px solid #f1f5f9', paddingTop: '14px', display: 'flex', justifyContent: 'flex-end' }}>
                                 {hasAlreadyBid ? (
                                   <span style={{
                                     background: '#ecfdf5',
@@ -3259,60 +3158,6 @@ export default function BrandPortalPage() {
                                   </button>
                                 )}
                               </div>
-                            )}
-
-                            {/* Lock Overlays for BASIC plan */}
-                            {isLocked && (
-                              <div style={{
-                                position: 'absolute',
-                                top: 0,
-                                left: 0,
-                                right: 0,
-                                bottom: 0,
-                                background: 'rgba(255, 255, 255, 0.94)',
-                                backdropFilter: 'blur(5px)',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                alignItems: 'center',
-                                justifyCenter: 'center',
-                                justifyContent: 'center',
-                                padding: '24px',
-                                textAlign: 'center'
-                              }}>
-                                <div style={{
-                                  width: '44px',
-                                  height: '44px',
-                                  borderRadius: '50%',
-                                  background: '#fee2e2',
-                                  color: '#ef4444',
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  justifyContent: 'center',
-                                  marginBottom: '10px'
-                                }}>
-                                  <Lock size={20} />
-                                </div>
-                                <h4 style={{ fontSize: '0.95rem', fontWeight: '800', color: '#0f172a', margin: '0 0 4px 0' }}>B2B İhale Detayları Kilitli</h4>
-                                <p style={{ fontSize: '0.78rem', color: '#64748b', margin: '0 0 16px 0', maxWidth: '340px', lineHeight: '1.4' }}>
-                                  Toplu malzeme ebatlarını, m² miktarını ve müteahhit ihtiyaç detaylarını görerek teklif sunabilmek için markanızın lisansını yükseltin.
-                                </p>
-                                <button
-                                  onClick={() => setActivePortalTab('saas')}
-                                  style={{
-                                    background: 'linear-gradient(135deg, #b38e47 0%, #d4af37 100%)',
-                                    color: '#000',
-                                    border: 'none',
-                                    padding: '8px 16px',
-                                    borderRadius: '8px',
-                                    fontSize: '0.78rem',
-                                    fontWeight: '700',
-                                    cursor: 'pointer'
-                                  }}
-                                >
-                                  Lisansı Yükselt
-                                </button>
-                              </div>
-                            )}
                           </div>
                         );
                       })
@@ -4994,198 +4839,6 @@ export default function BrandPortalPage() {
                 </div>
               )}
 
-              {/* -------------------- TAB 7: SAAS BILLING -------------------- */}
-              {activePortalTab === 'saas' && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-                  <div>
-                    <h2 style={{ fontSize: '1.2rem', fontWeight: '800', margin: '0 0 4px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <CreditCard size={22} style={{ color: '#d4af37' }} />
-                      SaaS Lisans Planı ve Banka Havale Bildirimleri
-                    </h2>
-                    <p style={{ fontSize: '0.82rem', color: '#64748b', margin: 0 }}>
-                      SeramikBak üretici portalı özellikleri, kilitli B2B proje ihalelerini açma, bayi ağ yönetimi ve lisans yükseltme ödemeleri.
-                    </p>
-                  </div>
-
-                  {/* Feature Comparison Grid */}
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
-                    
-                    {/* BASIC PLAN */}
-                    <div style={{ 
-                      background: '#fff', 
-                      border: currentPlan === 'BASIC' ? '2px solid #64748b' : '1px solid #e2e8f0', 
-                      borderRadius: '16px', 
-                      padding: '24px',
-                      position: 'relative'
-                    }}>
-                      {currentPlan === 'BASIC' && (
-                        <span style={{ position: 'absolute', top: '16px', right: '16px', background: '#64748b', color: '#fff', fontSize: '0.62rem', fontWeight: '700', padding: '2px 8px', borderRadius: '10px' }}>Aktif</span>
-                      )}
-                      <h4 style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: '700', textTransform: 'uppercase', margin: '0 0 8px 0' }}>Giriş Paketi</h4>
-                      <h3 style={{ fontSize: '1.4rem', fontWeight: '900', color: '#0f172a', margin: '0 0 16px 0' }}>BASIC PLAN</h3>
-                      <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.8rem', color: '#475569' }}>
-                        <li>✅ 20 Adete Kadar Ürün Listeleme</li>
-                        <li>✅ Mağaza Ziyaretçi İstatistikleri</li>
-                        <li>❌ B2B İnşaat Proje Detayları (Kilitli)</li>
-                        <li>❌ Yetkili Bayi Ağı Yönetimi (Kilitli)</li>
-                        <li>❌ Pazar Payı & Trend Raporları (Kilitli)</li>
-                      </ul>
-                    </div>
-
-                    {/* PRO PLAN */}
-                    <div style={{ 
-                      background: '#fff', 
-                      border: currentPlan === 'PRO' ? '2px solid #d4af37' : '1px solid #e2e8f0', 
-                      borderRadius: '16px', 
-                      padding: '24px',
-                      position: 'relative',
-                      boxShadow: currentPlan === 'PRO' ? '0 8px 24px rgba(212,175,55,0.15)' : 'none'
-                    }}>
-                      {currentPlan === 'PRO' && (
-                        <span style={{ position: 'absolute', top: '16px', right: '16px', background: '#d4af37', color: '#000', fontSize: '0.62rem', fontWeight: '800', padding: '2px 8px', borderRadius: '10px' }}>Aktif</span>
-                      )}
-                      <h4 style={{ fontSize: '0.78rem', color: '#b38e47', fontWeight: '700', textTransform: 'uppercase', margin: '0 0 8px 0' }}>Gelişmiş Paket</h4>
-                      <h3 style={{ fontSize: '1.4rem', fontWeight: '900', color: '#b38e47', margin: '0 0 4px 0' }}>PRO PLAN</h3>
-                      <div style={{ fontSize: '0.75rem', color: '#059669', fontWeight: '700', marginBottom: '14px' }}>₺11.990 / Yıl</div>
-                      <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.8rem', color: '#475569' }}>
-                        <li>✅ Sınırsız Ürün Listeleme</li>
-                        <li>✅ B2B İnşaat Proje Taleplerini Listeleme</li>
-                        <li>✅ Vitrin Reklam İhalelerine Katılım</li>
-                        <li>✅ B2B Pazar Trend Raporları (Kelime/İl)</li>
-                        <li>❌ Müteahhit Doğrudan İletişim Numaraları (Kilitli)</li>
-                      </ul>
-                    </div>
-
-                    {/* ENTERPRISE PLAN */}
-                    <div style={{ 
-                      background: '#fff', 
-                      border: currentPlan === 'ENTERPRISE' ? '2px solid #0f172a' : '1px solid #e2e8f0', 
-                      borderRadius: '16px', 
-                      padding: '24px',
-                      position: 'relative',
-                      boxShadow: currentPlan === 'ENTERPRISE' ? '0 8px 24px rgba(15,23,42,0.15)' : 'none'
-                    }}>
-                      {currentPlan === 'ENTERPRISE' && (
-                        <span style={{ position: 'absolute', top: '16px', right: '16px', background: '#0f172a', color: '#fff', fontSize: '0.62rem', fontWeight: '700', padding: '2px 8px', borderRadius: '10px' }}>Aktif</span>
-                      )}
-                      <h4 style={{ fontSize: '0.78rem', color: '#1e293b', fontWeight: '700', textTransform: 'uppercase', margin: '0 0 8px 0' }}>Kurumsal Paket</h4>
-                      <h3 style={{ fontSize: '1.4rem', fontWeight: '900', color: '#1e293b', margin: '0 0 4px 0' }}>ENTERPRISE</h3>
-                      <div style={{ fontSize: '0.75rem', color: '#059669', fontWeight: '700', marginBottom: '14px' }}>₺24.990 / Yıl</div>
-                      <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.8rem', color: '#475569' }}>
-                        <li>✅ PRO Paket Özelliklerinin Tamamı</li>
-                        <li>✅ Müteahhit/Mimar Doğrudan İletişim Numaraları</li>
-                        <li>✅ Yetkili Bayi Ağı Aktivasyon & Yönetimi</li>
-                        <li>✅ Rakip & Marka Pazar Payı Raporları</li>
-                        <li>✅ ERP / XML Entegrasyon Desteği</li>
-                      </ul>
-                    </div>
-
-                  </div>
-
-                  {/* Plan Upgrade Selector & Bank form */}
-                  <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '28px', boxShadow: '0 4px 12px rgba(0,0,0,0.02)' }}>
-                    <h3 style={{ fontSize: '1.1rem', fontWeight: '800', margin: '0 0 8px 0' }}>Paket Yükseltme Ödeme Bildirimi Formu</h3>
-                    <p style={{ fontSize: '0.8rem', color: '#64748b', margin: '0 0 20px 0' }}>Banka havalesi ile gerçekleştirdiğiniz lisans bedeli ödemelerini buradan yönetime bildirin.</p>
-
-                    <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1.1fr 0.9fr', gap: isMobile ? '20px' : '28px' }} className="brand-campaign-grid">
-                      {/* Left: Input values */}
-                      <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                        
-                        <div style={{ display: 'flex', justifyItems: 'center', justifyContent: 'space-between', alignItems: 'center' }}>
-                          <span style={{ fontSize: '0.82rem', fontWeight: '700' }}>Lisans Tercihi:</span>
-                          <div style={{ display: 'flex', gap: '6px' }}>
-                            <button 
-                              onClick={() => setSelectedPaymentPlan('PRO')} 
-                              disabled={currentPlan === 'PRO'}
-                              style={{
-                                padding: '6px 12px',
-                                fontSize: '0.75rem',
-                                borderRadius: '6px',
-                                border: '1px solid #cbd5e1',
-                                background: selectedPaymentPlan === 'PRO' ? '#0f172a' : '#fff',
-                                color: selectedPaymentPlan === 'PRO' ? '#fff' : '#0f172a',
-                                fontWeight: '700',
-                                cursor: 'pointer'
-                              }}
-                            >
-                              PRO
-                            </button>
-                            <button 
-                              onClick={() => setSelectedPaymentPlan('ENTERPRISE')} 
-                              disabled={currentPlan === 'ENTERPRISE'}
-                              style={{
-                                padding: '6px 12px',
-                                fontSize: '0.75rem',
-                                borderRadius: '6px',
-                                border: '1px solid #cbd5e1',
-                                background: selectedPaymentPlan === 'ENTERPRISE' ? '#0f172a' : '#fff',
-                                color: selectedPaymentPlan === 'ENTERPRISE' ? '#fff' : '#0f172a',
-                                fontWeight: '700',
-                                cursor: 'pointer'
-                              }}
-                            >
-                              ENTERPRISE
-                            </button>
-                          </div>
-                        </div>
-
-                        {hasPending ? (
-                          <div style={{
-                            background: '#fff9db',
-                            border: '1px solid #fde047',
-                            color: '#b45309',
-                            padding: '12px 16px',
-                            borderRadius: '8px',
-                            fontSize: '0.8rem',
-                            fontWeight: '600'
-                          }}>
-                            ⏱️ <strong>İşlem Onayda:</strong> {requestedPlan} paketi geçiş talebiniz doğrulanıyor. (Tutar: {requestedPlan === 'PRO' ? '11.990' : '24.990'} TL).
-                          </div>
-                        ) : (
-                          <button 
-                            onClick={() => setShowPaymentModal(true)} 
-                            disabled={currentPlan === selectedPaymentPlan}
-                            style={{
-                              background: 'linear-gradient(135deg, #b38e47 0%, #d4af37 100%)',
-                              color: '#000',
-                              border: 'none',
-                              borderRadius: '8px',
-                              padding: '12px',
-                              fontWeight: '700',
-                              fontSize: '0.82rem',
-                              cursor: currentPlan === selectedPaymentPlan ? 'default' : 'pointer',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              gap: '6px',
-                              opacity: currentPlan === selectedPaymentPlan ? 0.5 : 1
-                            }}
-                          >
-                            <CheckCircle size={16} />
-                            <span>{currentPlan === selectedPaymentPlan ? 'Zaten Bu Plana Sahipsiniz' : `${selectedPaymentPlan} Planı Ödeme Bildirimi Yap`}</span>
-                          </button>
-                        )}
-                      </div>
-
-                      {/* Right: Bank wire guidelines */}
-                      <div style={{ background: '#fcfaf2', border: '1px solid #fde047', borderRadius: '12px', padding: '24px', fontSize: '0.82rem' }}>
-                        <h4 style={{ fontSize: '0.85rem', fontWeight: '850', color: '#854d0e', margin: '0 0 10px 0' }}>Banka Havalesi Bilgileri</h4>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', color: '#713f12' }}>
-                          <div><strong>Alıcı Şirket:</strong> {bankDetails.bank_recipient}</div>
-                          <div><strong>Banka:</strong> {bankDetails.bank_name}</div>
-                          <div><strong>IBAN:</strong> <span style={{ fontFamily: 'monospace', fontWeight: '700' }}>{bankDetails.bank_iban}</span></div>
-                          <div style={{ fontSize: '0.75rem', color: '#a16207', borderTop: '1px solid #fef08a', paddingTop: '8px', marginTop: '4px' }}>
-                            * Havale açıklama alanına <strong>{brandInfo.name} Lisans Ödemesi</strong> yazmayı unutmayınız.
-                          </div>
-                        </div>
-                      </div>
-
-                  </div>
-                  </div>
-
-                </div>
-              )}
-
               {/* -------------------- TAB: KÜRESEL ÜLKE ANALİTİĞİ -------------------- */}
               {activePortalTab === 'country-analytics' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '14px' : '24px', width: '100%', boxSizing: 'border-box' }}>
@@ -5644,59 +5297,8 @@ export default function BrandPortalPage() {
                     </p>
                   </div>
 
-                  {currentPlan === 'BASIC' ? (
-                    /* Premium Paywall Screen for BASIC users */
-                    <div style={{
-                      background: '#fff',
-                      border: '1px solid #e2e8f0',
-                      borderRadius: '16px',
-                      padding: '56px 24px',
-                      textAlign: 'center',
-                      boxShadow: '0 4px 12px rgba(0,0,0,0.02)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      minHeight: '380px'
-                    }}>
-                      <div style={{
-                        width: '64px',
-                        height: '64px',
-                        borderRadius: '50%',
-                        background: 'rgba(212,175,55,0.08)',
-                        color: '#d4af37',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        marginBottom: '20px',
-                        border: '1px solid rgba(212,175,55,0.2)'
-                      }}>
-                        <Lock size={26} />
-                      </div>
-                      <h3 style={{ fontSize: '1.2rem', fontWeight: '850', color: '#0f172a', margin: '0 0 10px 0' }}>Bölgesel Trend Raporları Kilitli</h3>
-                      <p style={{ fontSize: '0.82rem', color: '#64748b', margin: '0 0 24px 0', maxWidth: '440px', lineHeight: '1.5' }}>
-                        Türkiye genelinde ve il bazında en çok aranan seramik ebatları, renk tercihleri, stil trendleri ve popüler arama kelimelerini görerek üretim planlamanızı optimize etmek için lisansınızı <strong>PRO PLAN</strong> pakete yükseltin.
-                      </p>
-                      <button
-                        onClick={() => setActivePortalTab('saas')}
-                        style={{
-                          background: 'linear-gradient(135deg, #b38e47 0%, #d4af37 100%)',
-                          color: '#000',
-                          border: 'none',
-                          padding: '10px 20px',
-                          borderRadius: '8px',
-                          fontSize: '0.8rem',
-                          fontWeight: '700',
-                          cursor: 'pointer',
-                          boxShadow: '0 4px 12px rgba(212,175,55,0.2)'
-                        }}
-                      >
-                        Lisansı Yükselt
-                      </button>
-                    </div>
-                  ) : (
-                    /* Dashboard for PRO & ENTERPRISE users */
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+                  {/* Regional Trends Dashboard (Unlocked for all registered brands - Free Full Package) */}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
                       {/* Filter by city Row */}
                       <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '16px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.02)' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -5886,8 +5488,7 @@ export default function BrandPortalPage() {
                           );
                         })()
                       )}
-                    </div>
-                  )}
+                  </div>
 
                 </div>
               )}
@@ -6591,211 +6192,6 @@ export default function BrandPortalPage() {
         </div>
       )}
 
-      {/* -------------------- MODAL: LİSANS HAVALE BİLDİRİMİ -------------------- */}
-      {showPaymentModal && (
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          backgroundColor: 'rgba(15, 23, 42, 0.65)',
-          backdropFilter: 'blur(6px)',
-          WebkitBackdropFilter: 'blur(6px)',
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          zIndex: 9999,
-          padding: '16px 12px',
-          boxSizing: 'border-box'
-        }} onClick={() => setShowPaymentModal(false)}>
-          <div className="glass-panel modal-responsive-card" style={{
-            background: '#ffffff',
-            borderRadius: '20px',
-            border: '1px solid #e2e8f0',
-            width: '100%',
-            maxWidth: '500px',
-            padding: '24px 20px',
-            boxShadow: '0 20px 40px -10px rgba(0,0,0,0.25)',
-            position: 'relative',
-            maxHeight: 'calc(100dvh - 32px)',
-            overflowY: 'auto',
-            WebkitOverflowScrolling: 'touch',
-            boxSizing: 'border-box'
-          }} onClick={(e) => e.stopPropagation()}>
-            <button 
-              onClick={() => setShowPaymentModal(false)}
-              style={{
-                position: 'absolute',
-                top: '16px',
-                right: '16px',
-                background: '#f1f5f9',
-                border: 'none',
-                width: '32px',
-                height: '32px',
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '1.25rem',
-                lineHeight: 1,
-                cursor: 'pointer',
-                color: '#64748b'
-              }}
-              aria-label="Kapat"
-            >
-              ×
-            </button>
-
-            <div style={{ paddingRight: '36px', marginBottom: '16px' }}>
-              <h3 style={{ fontSize: '1.15rem', fontWeight: '800', marginBottom: '6px', color: '#0f172a' }}>
-                Banka Havalesi Ödeme Bildirimi
-              </h3>
-              <p style={{ fontSize: '0.78rem', color: '#64748b', margin: 0, lineHeight: 1.45 }}>
-                Seçtiğiniz <strong>{selectedPaymentPlan}</strong> paketini aktifleştirmek için lütfen aşağıdaki IBAN adresine transfer yapıp bildirim formunu doldurun.
-              </p>
-            </div>
-
-            <div style={{
-              background: '#f8fafc',
-              border: '1px solid #e2e8f0',
-              borderRadius: '12px',
-              padding: '14px',
-              marginBottom: '16px',
-              fontSize: '0.8rem',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '6px',
-              boxSizing: 'border-box'
-            }}>
-              <div><strong>Banka:</strong> {bankDetails.bank_name}</div>
-              <div><strong>Alıcı:</strong> {bankDetails.bank_recipient}</div>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
-                <div style={{ wordBreak: 'break-all' }}><strong>IBAN:</strong> <span style={{ fontFamily: 'monospace', fontWeight: '700' }}>{bankDetails.bank_iban}</span></div>
-                <button 
-                  type="button"
-                  onClick={() => {
-                    navigator.clipboard.writeText(bankDetails.bank_iban);
-                    alert('IBAN panoya kopyalandı!');
-                  }}
-                  style={{ background: '#e2e8f0', border: 'none', borderRadius: '6px', padding: '4px 10px', fontSize: '0.72rem', cursor: 'pointer', fontWeight: '600' }}
-                >
-                  Kopyala
-                </button>
-              </div>
-              <div style={{ borderTop: '1px solid #e2e8f0', paddingTop: '8px', marginTop: '4px', fontWeight: '700' }}>
-                Ödenecek Tutar: <span style={{ color: '#059669', fontSize: '0.95rem' }}>{selectedPaymentPlan === 'PRO' ? '11.990' : '24.990'} TL</span>
-              </div>
-            </div>
-
-            <form onSubmit={handleSendPaymentNotification} style={{ display: 'flex', flexDirection: 'column', gap: '12px', width: '100%', boxSizing: 'border-box' }}>
-              
-              {paymentSuccess && <div style={{ background: '#ecfdf5', color: '#065f46', padding: '8px 12px', borderRadius: '8px', fontSize: '0.78rem' }}>{paymentSuccess}</div>}
-              {paymentError && <div style={{ background: '#fef2f2', color: '#991b1b', padding: '8px 12px', borderRadius: '8px', fontSize: '0.78rem' }}>{paymentError}</div>}
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', width: '100%' }}>
-                <label style={{ fontSize: '0.75rem', fontWeight: '700', color: '#334155' }}>Ödeme Yapan Ad Soyad *</label>
-                <input 
-                  type="text" 
-                  value={paymentSenderName} 
-                  onChange={(e) => setPaymentSenderName(e.target.value)} 
-                  placeholder="Hesap Sahibi Adı Soyadı" 
-                  required
-                  style={{
-                    width: '100%',
-                    padding: '10px 12px',
-                    fontSize: '0.85rem',
-                    borderRadius: '10px',
-                    border: '1px solid #cbd5e1',
-                    boxSizing: 'border-box',
-                    outline: 'none'
-                  }}
-                />
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', width: '100%' }}>
-                <label style={{ fontSize: '0.75rem', fontWeight: '700', color: '#334155' }}>Ödeme Tarihi *</label>
-                <input 
-                  type="date" 
-                  value={paymentDate} 
-                  onChange={(e) => setPaymentDate(e.target.value)} 
-                  required
-                  style={{
-                    width: '100%',
-                    padding: '10px 12px',
-                    fontSize: '0.85rem',
-                    borderRadius: '10px',
-                    border: '1px solid #cbd5e1',
-                    boxSizing: 'border-box',
-                    outline: 'none'
-                  }}
-                />
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', width: '100%' }}>
-                <label style={{ fontSize: '0.75rem', fontWeight: '700', color: '#334155' }}>Dekont No / Ek Notlar</label>
-                <input 
-                  type="text" 
-                  value={paymentNote} 
-                  onChange={(e) => setPaymentNote(e.target.value)} 
-                  placeholder="Referans No veya Not" 
-                  style={{
-                    width: '100%',
-                    padding: '10px 12px',
-                    fontSize: '0.85rem',
-                    borderRadius: '10px',
-                    border: '1px solid #cbd5e1',
-                    boxSizing: 'border-box',
-                    outline: 'none'
-                  }}
-                />
-              </div>
-
-              <div style={{ display: 'flex', gap: '10px', marginTop: '6px' }}>
-                <button 
-                  type="button"
-                  onClick={() => setShowPaymentModal(false)}
-                  style={{
-                    flex: 1,
-                    padding: '12px',
-                    borderRadius: '10px',
-                    border: '1px solid #e2e8f0',
-                    background: '#f8fafc',
-                    color: '#475569',
-                    fontSize: '0.84rem',
-                    fontWeight: '700',
-                    cursor: 'pointer',
-                    boxSizing: 'border-box'
-                  }}
-                >
-                  İptal
-                </button>
-                <button 
-                  type="submit"
-                  disabled={paymentLoading}
-                  style={{
-                    flex: 1,
-                    padding: '12px',
-                    borderRadius: '10px',
-                    border: 'none',
-                    background: 'linear-gradient(135deg, #b38e47 0%, #d4af37 100%)',
-                    color: '#000',
-                    fontSize: '0.84rem',
-                    fontWeight: '800',
-                    cursor: 'pointer',
-                    opacity: paymentLoading ? 0.7 : 1,
-                    boxSizing: 'border-box'
-                  }}
-                >
-                  {paymentLoading ? 'İletiliyor...' : 'Bildirimi Gönder'}
-                </button>
-              </div>
-
-            </form>
-          </div>
-        </div>
-      )}
-
       {/* -------------------- MODAL: REKLAM HAVALE BİLDİRİMİ -------------------- */}
       {showCampaignPaymentModal && (
         <div style={{
@@ -7165,8 +6561,7 @@ export default function BrandPortalPage() {
                 { id: 'trends', label: 'Pazar Trendleri', icon: <TrendingUp size={18} /> },
                 { id: 'dealers', label: 'Bayi Ağı Yönetimi', icon: <Users size={18} /> },
                 { id: 'campaigns', label: 'Reklam Yönetimi', icon: <Megaphone size={18} /> },
-                { id: 'outlet', label: 'Outlet & Seri Sonu', icon: <Tag size={18} /> },
-                { id: 'saas', label: 'Lisans & Ödemeler', icon: <CreditCard size={18} /> }
+                { id: 'outlet', label: 'Outlet & Seri Sonu', icon: <Tag size={18} /> }
               ].map(item => {
                 const isActive = activePortalTab === item.id;
                 return (

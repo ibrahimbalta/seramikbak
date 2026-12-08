@@ -85,13 +85,11 @@ const BimSpecDownloadModal = dynamic(() => import('@/components/BimSpecDownloadM
 const TileCalculatorWidget = dynamic(() => import('@/components/TileCalculatorWidget'), { ssr: false });
 import HomeTrustFaqSection from '@/components/HomeTrustFaqSection';
 import {
-  AiDesignShowcaseSection,
-  PopularCollectionsSection,
   LeadingBrandsSection,
   AuthorizedDealerNetworkSection,
-  ArchitectsProfessionalsSection,
-  InspirationGallerySection
+  ArchitectsProfessionalsSection
 } from '@/components/home/ArchitecturalShowroomSections';
+import LuxuryReferenceHero from '@/components/home/LuxuryReferenceHero';
 
 // Dynamically import Room Renovation (Mekânımda Gör & Dene) modal
 const RoomRenovationModal = dynamic(() => import('@/components/RoomRenovationModal'), { 
@@ -731,8 +729,8 @@ const DEFAULT_MOODBOARD_COMBOS = [
 export default function Home() {
   const { t, lang, translateStyle, translateFinish } = useLanguage();
 
-  // Page Preloader State
-  const [pageLoading, setPageLoading] = useState(true);
+  // Page Preloader State — instant render without blocking screen
+  const [pageLoading, setPageLoading] = useState(false);
   const [initialBrandsLoaded, setInitialBrandsLoaded] = useState(false);
   const [initialProductsLoaded, setInitialProductsLoaded] = useState(false);
 
@@ -4320,94 +4318,6 @@ export default function Home() {
         </div>
       </header>
 
-      {/* 2. SHOWCASE LUXURY SECTION (MATCHING IMAGE 1) */}
-      <section className="showcase-luxury-hero-zone">
-        <div className="showcase-carousel-wrapper">
-          {/* Previous Arrow */}
-          <button 
-            type="button" 
-            className="showcase-arrow-btn prev"
-            onClick={() => setVitrinIndex(prev => (prev === 0 ? Math.max(0, displayVitrinItems.length - 1) : prev - 1))}
-            aria-label="Önceki Vitrin Ürünü"
-          >
-            <ChevronLeft size={16} />
-          </button>
-
-          {/* 5 Cards Row */}
-          <div className="showcase-cards-grid">
-            {visibleVitrinCards.map((item, idx) => {
-              const fallbackBg = item.product ? getMatchingFallbackTexture(item.product) : '/hero/luxury_bathroom.png';
-              return (
-              <div 
-                key={`vitrin-luxury-${item.code || item.id}-${idx}`}
-                className="showcase-luxury-card animate-fade-in"
-                style={{ backgroundImage: `url(${item.img || fallbackBg}), url(${fallbackBg})` }}
-                onClick={() => handleVitrinItemClick(item)}
-              >
-                <div className="showcase-card-overlay" />
-                <div className="showcase-card-content">
-                  <div className={`showcase-card-badge ${item.badgeType || 'new'}`}>
-                    <span className="badge-vector-icon" aria-hidden="true">
-                      {item.badgeType === 'featured' ? (
-                        <Star size={10} strokeWidth={2.4} fill="#d4af37" />
-                      ) : item.badgeType === 'architect' ? (
-                        <Layers size={10} strokeWidth={2.4} />
-                      ) : item.badgeType === 'premium' ? (
-                        <Crown size={10} strokeWidth={2.4} />
-                      ) : item.badgeType === 'format' ? (
-                        <Box size={10} strokeWidth={2.4} />
-                      ) : (
-                        <Sparkles size={10} strokeWidth={2.4} />
-                      )}
-                    </span>
-                    <span className="badge-text">{item.badge || 'Yeni Sezon'}</span>
-                  </div>
-                  <div className="showcase-card-text-block">
-                    <span className="showcase-card-brand">{item.brand}</span>
-                    <span className="showcase-card-model">{item.name}</span>
-                  </div>
-                </div>
-                <button type="button" className="showcase-card-action-btn" aria-label="İncele">
-                  <ArrowRight size={12} />
-                </button>
-              </div>
-              );
-            })}
-          </div>
-
-          {/* Next Arrow */}
-          <button 
-            type="button" 
-            className="showcase-arrow-btn next"
-            onClick={() => setVitrinIndex(prev => (prev + 1) % displayVitrinItems.length)}
-            aria-label="Sonraki Vitrin Ürünü"
-          >
-            <ChevronRight size={16} />
-          </button>
-        </div>
-
-        {/* Centered Pagination Dots */}
-        <div className="showcase-carousel-dots">
-          {displayVitrinItems.slice(0, Math.min(displayVitrinItems.length, 7)).map((_, dotIdx) => (
-            <button 
-              key={`dot-${dotIdx}`}
-              type="button"
-              className={`showcase-dot ${vitrinIndex === dotIdx ? 'active' : ''}`}
-              onClick={() => setVitrinIndex(dotIdx)}
-              aria-label={`Slayt ${dotIdx + 1}`}
-            />
-          ))}
-        </div>
-
-      </section>
-
-      {/* 4. CANLI FIRSAT RADARI (Vitrin Alanının Hemen Altı) */}
-      <LiveDealsTicker />
-
-
-
-
-
       {/* Mobile Navigation Drawer */}
       {showMobileMenu && (
         <div className="mobile-menu-overlay" onClick={() => setShowMobileMenu(false)}>
@@ -4737,594 +4647,36 @@ export default function Home() {
 
           return (
           <div className="search-portal animate-fade-in">
-            {/* HERO BANNER - Clean Modern Aesthetic Matching Image 1 */}
-            <div 
-              className="clean-hero-card" 
-              style={{ backgroundImage: `url(${currentHeroBg || '/hero/modern_living.png'})` }}
-              onTouchStart={(e) => {
-                if (e.touches && e.touches[0]) {
-                  setHeroTouchStart({ x: e.touches[0].clientX, y: e.touches[0].clientY });
-                }
-              }}
-              onTouchEnd={(e) => {
-                if (!e.changedTouches || !e.changedTouches[0]) return;
-                const deltaX = e.changedTouches[0].clientX - heroTouchStart.x;
-                const deltaY = e.changedTouches[0].clientY - heroTouchStart.y;
-                if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY) * 1.3) {
-                  const total = activeHeroSlides.length || 3;
-                  if (deltaX < 0) {
-                    setHeroSlideIndex(prev => (prev + 1) % total);
-                  } else {
-                    setHeroSlideIndex(prev => (prev - 1 + total) % total);
-                  }
-                }
-              }}
-            >
-              <div className="clean-hero-overlay" />
-
-              <div className="clean-hero-top-row">
-              <div className="clean-hero-content">
-                <div className="luxury-hero-eyebrow">
-                  <Sparkles size={12} className="hero-eyebrow-icon" />
-                  <span>{currentHeroSlide.tag || "TÜRKİYE'NİN LİDER SERAMİK VE FAYANS PLATFORMU"}</span>
-                </div>
-
-                <h1 className="clean-hero-heading">
-                  {currentHeroSlide.title} <br />
-                  <span className="clean-hero-highlight">{currentHeroSlide.highlight}</span>
-                </h1>
-
-                <p className="clean-hero-sub">
-                  {currentHeroSlide.subtitle}
-                </p>
-
-                <div className="luxury-hero-actions-row">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const catEl = document.getElementById('popular-collections-section') || document.getElementById('catalog-results-section');
-                      if (catEl) catEl.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                    className="clean-hero-primary-btn"
-                    aria-label="Seramikleri Keşfet"
-                    style={{ border: 'none', cursor: 'pointer' }}
-                  >
-                    <Layers size={18} />
-                    <span>Seramikleri Keşfet</span>
-                    <ArrowRight size={16} />
-                  </button>
-
-                  <Link
-                    href="/mekanimda-gor"
-                    style={{ textDecoration: 'none' }}
-                    className="luxury-hero-secondary-btn"
-                    title="AI ile Mekânımı Tasarla"
-                  >
-                    <Sparkles size={16} style={{ color: '#F3E5AB' }} />
-                    <span>AI ile Mekânımı Tasarla</span>
-                    <span className="ai-badge-chip">AI</span>
-                  </Link>
-                </div>
-
-                {/* Trust Metric Micro-Chips */}
-                <div className="luxury-hero-trust-chips">
-                  <div className="hero-trust-chip">
-                    <CheckCircle size={12} />
-                    <span>Lider Üretici Markalar</span>
-                  </div>
-                  <div className="hero-trust-chip">
-                    <CheckCircle size={12} />
-                    <span>Türkiye Geneli Yetkili Bayi Ağı</span>
-                  </div>
-                  <div className="hero-trust-chip">
-                    <CheckCircle size={12} />
-                    <span>Ücretsiz Teklif Alma</span>
-                  </div>
-                </div>
-
-                {/* Slider Dots */}
-                <div className="clean-hero-slider-dots">
-                  {activeHeroSlides.map((_, idx) => (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => setHeroSlideIndex(idx)}
-                      aria-label={`Slayt ${idx + 1}`}
-                      className={`clean-slider-dot ${heroSlideIndex % activeHeroSlides.length === idx ? 'active' : ''}`}
-                    />
-                  ))}
-                  <span className="slider-counter-text">0{((heroSlideIndex % activeHeroSlides.length) + 1)} / 0{activeHeroSlides.length}</span>
-                </div>
-              </div>
-
-              {/* Right Side: Interactive 3D Showcase Glass Widget */}
-              <div 
-                className="luxury-hero-3d-showcase-card"
-                onClick={() => {
-                  setActiveTab('studio');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                title="3D Sanal Stüdyoyu Başlat"
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setActiveTab('studio');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }
-                }}
-              >
-                <div className="showcase-card-live-tag">
-                  <span className="live-pulse-dot" />
-                  <span>WebGL 3D Stüdyo</span>
-                </div>
-
-                <div className="showcase-cube-stage">
-                  <div className="cube-ambient-glow" />
-                  <Box size={52} strokeWidth={1.8} className="clean-3d-box-icon" />
-                </div>
-
-                <div className="showcase-card-meta">
-                  <span className="showcase-meta-title">360° Oda Simülasyonu</span>
-                  <span className="showcase-meta-subtitle">Karoyu odada döşeyin & ışığı test edin</span>
-                </div>
-
-                <div className="showcase-card-footer">
-                  <span>Hemen Dene</span>
-                  <ArrowRight size={13} />
-                </div>
-              </div>
-              </div>
-
-            {/* SECTION 5: AKILLI SERAMİK ARAMA MOTORU (HERO INTEGRATED GLASS DOCK) */}
-            <div
-              id="smart-search-section"
-              className="smart-search-hero-dock"
-              style={{
-                background: 'rgba(255, 255, 255, 0.14)',
-                backdropFilter: 'blur(22px)',
-                WebkitBackdropFilter: 'blur(22px)',
-                border: '1px solid rgba(255, 255, 255, 0.24)',
-                borderRadius: '20px',
-                padding: '11px 13px',
-                position: 'relative',
-                zIndex: 3,
-                width: '100%',
-                maxWidth: '1160px',
-                marginLeft: 'auto',
-                marginRight: 'auto',
-                boxSizing: 'border-box',
-                boxShadow: '0 18px 40px -12px rgba(0, 0, 0, 0.28)'
-              }}
-            >
-
-
-              {/* MODERN ULTRA-SLEEK SEARCH CONTAINER */}
-              <form onSubmit={handleSearchSubmit} className="clean-search-container" style={{ position: 'relative', margin: '0 0 9px 0' }}>
-                <div className="clean-search-pill-box">
-                  <div className="modern-search-icon-circle">
-                    <SearchIcon size={20} strokeWidth={2.4} />
-                  </div>
-                  
-                  <input 
-                    type="text" 
-                    placeholder={uploadedImagePreview ? (detectedColorInfo?.primaryColor ? `Görsel: ${detectedColorInfo.primaryColor} tonları algılandı` : "Görsel yüklendi...") : "Seramik modeli, marka, ebat veya renk arayın..."}
-                    value={searchQuery}
-                    onChange={handleSearchChange}
-                    onFocus={() => { if (searchQuery.trim().length > 1) setShowSuggestions(true); }}
-                    onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
-                    className="clean-search-text-input"
-                    disabled={!!uploadedImagePreview}
-                  />
-
-                  {/* Clear Input Button (when search text is present) */}
-                  {searchQuery && !uploadedImagePreview && (
-                    <button 
-                      type="button" 
-                      onClick={() => { setSearchQuery(''); }}
-                      className="modern-search-clear-btn"
-                      title="Aramayı Temizle"
-                    >
-                      ✕
-                    </button>
-                  )}
-
-                  {/* Image Preview Thumbnail Overlay */}
-                  {uploadedImagePreview && (
-                    <div className="clean-search-thumb-badge">
-                      <img 
-                        src={uploadedImagePreview} 
-                        alt="Görsel Arama" 
-                      />
-                      <button 
-                        type="button" 
-                        onClick={handleClearSearch}
-                        title="Görseli Kaldır"
-                      >
-                        ✕
-                      </button>
-                    </div>
-                  )}
-
-                  <div className="clean-search-v-divider" />
-
-                  {/* Camera Button (Fotoğraftan Bul) */}
-                  <label htmlFor="clean-hero-visual-search-input" className="modern-camera-pill-btn" title="Fotoğraftan Bul (Seramik Shazam)">
-                    <Camera size={18} strokeWidth={2} className="modern-camera-icon" />
-                    <span className="modern-camera-text">Fotoğraftan Bul</span>
-                  </label>
-                  <input 
-                    type="file" 
-                    id="clean-hero-visual-search-input"
-                    accept="image/*" 
-                    onChange={handleVisualSearch} 
-                    style={{ display: 'none' }}
-                  />
-
-                  {/* Direct Search Submit Action Button */}
-                  <button type="submit" className="modern-search-submit-btn" disabled={visualSearchLoading}>
-                    {visualSearchLoading ? (
-                      <Loader2 size={16} className="animate-spin" />
-                    ) : (
-                      <>
-                        <span>Ara</span>
-                        <ArrowRight size={15} />
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                {/* Instant Search Suggestions Dropdown */}
-                {showSuggestions && searchSuggestions.length > 0 && (
-                  <div className="search-suggestions-dropdown glass-panel" style={{
-                    position: 'absolute',
-                    top: '100%',
-                    left: '0',
-                    right: '0',
-                    background: '#ffffff',
-                    border: '1px solid var(--border-color)',
-                    borderRadius: '16px',
-                    marginTop: '8px',
-                    boxShadow: '0 10px 30px rgba(0,0,0,0.1)',
-                    zIndex: '99',
-                    maxHeight: '320px',
-                    overflowY: 'auto',
-                    padding: '8px 0'
-                  }}>
-                    {searchSuggestions.map(p => (
-                      <div 
-                        key={p.id} 
-                        className="suggestion-item"
-                        onClick={() => {
-                          setSearchQuery(p.name);
-                          setShowSuggestions(false);
-                          handleProductCardClick(p);
-                        }}
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '12px',
-                          padding: '10px 16px',
-                          cursor: 'pointer',
-                          transition: 'background 0.2s ease',
-                          borderBottom: '1px solid #f1f3f7'
-                        }}
-                      >
-                        <img 
-                          src={p.imageUrl || '/textures/calacatta_gold.jpg'} 
-                          alt={p.name} 
-                          style={{ width: '40px', height: '40px', objectFit: 'cover', borderRadius: '6px', border: '1px solid var(--border-color)' }}
-                        />
-                        <div style={{ display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
-                          <span style={{ fontSize: '0.85rem', fontWeight: '700', color: 'var(--text-primary)' }}>{p.name}</span>
-                          <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>{p.brand?.name} • {p.code} • {p.width}x{p.height} cm</span>
-                        </div>
-                        <span style={{ color: 'var(--accent-gold)', fontSize: '0.9rem' }}>↗</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </form>
-
-              {/* Tek Satır Cam Kategori & Filtre Çubuğu (Image 1 Referansı) */}
-              <div
-                className="hero-dock-pills-row no-scrollbar"
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexWrap: 'nowrap',
-                  gap: '5px',
-                  overflowX: 'auto',
-                  scrollbarWidth: 'none',
-                  WebkitOverflowScrolling: 'touch'
-                }}
-              >
-                {[
-                  { label: 'Mermer', val: 'Mermer' },
-                  { label: 'Beton', val: 'Beton' },
-                  { label: 'Ahşap', val: 'Ahşap' },
-                  { label: 'Doğal Taş', val: 'Doğal Taş' },
-                  { label: 'Traverten', val: 'Traverten' },
-                  { label: 'Mozaik', val: 'Mozaik' },
-                  { label: 'Dekor', val: 'Dekor' }
-                ].map((cat) => {
-                  const isCatActive = selectedStyle === cat.val;
-                  return (
-                    <button
-                      key={cat.val}
-                      type="button"
-                      onClick={() => {
-                        setSearchQuery('');
-                        setSelectedStyle(isCatActive ? '' : cat.val);
-                        setTimeout(() => {
-                          catalogSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                        }, 80);
-                      }}
-                      style={{
-                        height: '28px',
-                        padding: '0 10px',
-                        borderRadius: '999px',
-                        fontSize: '0.7rem',
-                        fontWeight: 600,
-                        cursor: 'pointer',
-                        transition: 'all 0.2s ease',
-                        background: isCatActive ? '#B58B50' : 'rgba(255, 255, 255, 0.15)',
-                        color: isCatActive ? '#FFFFFF' : '#F6F3EE',
-                        border: isCatActive ? '1px solid #D8C9B5' : '1px solid rgba(255, 255, 255, 0.2)',
-                        backdropFilter: 'blur(8px)',
-                        whiteSpace: 'nowrap',
-                        flexShrink: 0
-                      }}
-                    >
-                      {cat.label}
-                    </button>
-                  );
-                })}
-
-                <span style={{ width: '1px', height: '20px', background: 'rgba(255, 255, 255, 0.24)', margin: '0 4px' }} className="hidden md:inline-block" />
-                <select
-                  aria-label="Marka Filtresi"
-                  value={selectedBrand}
-                  onChange={(e) => {
-                    setSelectedBrand(e.target.value);
-                    setTimeout(() => catalogSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
-                  }}
-                  style={{
-                    height: '28px',
-                    padding: '0 8px',
-                    maxWidth: '92px',
-                    borderRadius: '999px',
-                    border: '1px solid rgba(255, 255, 255, 0.2)',
-                    background: 'rgba(255, 255, 255, 0.15)',
-                    color: '#F6F3EE',
-                    fontSize: '0.7rem',
-                    fontWeight: 600,
-                    outline: 'none',
-                    cursor: 'pointer',
-                    backdropFilter: 'blur(8px)',
-                    flexShrink: 0
-                  }}
-                >
-                  <option value="" style={{ background: '#252522', color: '#F6F3EE' }}>Marka</option>
-                  {brands.filter(b => b.name?.toLowerCase() !== 'kalebodur').map((b) => (
-                    <option key={b.id} value={b.id}>{b.name}</option>
-                  ))}
-                </select>
-
-                <select
-                  aria-label="Ebat Filtresi"
-                  value={selectedSize}
-                  onChange={(e) => {
-                    setSelectedSize(e.target.value);
-                    setTimeout(() => catalogSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
-                  }}
-                  style={{
-                    height: '28px',
-                    padding: '0 8px',
-                    maxWidth: '92px',
-                    borderRadius: '999px',
-                    border: '1px solid rgba(255, 255, 255, 0.2)',
-                    background: 'rgba(255, 255, 255, 0.15)',
-                    color: '#F6F3EE',
-                    fontSize: '0.7rem',
-                    fontWeight: 600,
-                    outline: 'none',
-                    cursor: 'pointer',
-                    backdropFilter: 'blur(8px)',
-                    flexShrink: 0
-                  }}
-                >
-                  <option value="" style={{ background: '#252522', color: '#F6F3EE' }}>Ebat</option>
-                  <option value="60x120">60×120 cm</option>
-                  <option value="60x60">60×60 cm</option>
-                  <option value="30x60">30×60 cm</option>
-                  <option value="20x120">20×120 cm</option>
-                  <option value="80x160">80×160 cm</option>
-                  <option value="120x240">120×240 cm</option>
-                </select>
-
-                <select
-                  aria-label="Renk Filtresi"
-                  value={selectedColor}
-                  onChange={(e) => {
-                    setSelectedColor(e.target.value);
-                    setTimeout(() => catalogSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
-                  }}
-                  style={{
-                    height: '28px',
-                    padding: '0 8px',
-                    maxWidth: '92px',
-                    borderRadius: '999px',
-                    border: '1px solid rgba(255, 255, 255, 0.2)',
-                    background: 'rgba(255, 255, 255, 0.15)',
-                    color: '#F6F3EE',
-                    fontSize: '0.7rem',
-                    fontWeight: 600,
-                    outline: 'none',
-                    cursor: 'pointer',
-                    backdropFilter: 'blur(8px)',
-                    flexShrink: 0
-                  }}
-                >
-                  <option value="" style={{ background: '#252522', color: '#F6F3EE' }}>Renk</option>
-                  <option value="Beyaz">Beyaz</option>
-                  <option value="Bej">Bej / Krem</option>
-                  <option value="Gri">Gri</option>
-                  <option value="Antrasit">Antrasit</option>
-                  <option value="Siyah">Siyah</option>
-                  <option value="Kahverengi">Kahverengi / Meşe</option>
-                </select>
-
-                <select
-                  aria-label="Yüzey Filtresi"
-                  value={selectedFinish}
-                  onChange={(e) => {
-                    setSelectedFinish(e.target.value);
-                    setTimeout(() => catalogSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
-                  }}
-                  style={{
-                    height: '28px',
-                    padding: '0 8px',
-                    maxWidth: '92px',
-                    borderRadius: '999px',
-                    border: '1px solid rgba(255, 255, 255, 0.2)',
-                    background: 'rgba(255, 255, 255, 0.15)',
-                    color: '#F6F3EE',
-                    fontSize: '0.7rem',
-                    fontWeight: 600,
-                    outline: 'none',
-                    cursor: 'pointer',
-                    backdropFilter: 'blur(8px)',
-                    flexShrink: 0
-                  }}
-                >
-                  <option value="" style={{ background: '#252522', color: '#F6F3EE' }}>Yüzey</option>
-                  <option value="Mat">Mat</option>
-                  <option value="Parlak">Parlak</option>
-                  <option value="Lappato">Lappato (Yarı Parlak)</option>
-                  <option value="Saten">Saten</option>
-                </select>
-
-                <select
-                  aria-label="Mekân Tipi Filtresi"
-                  value={selectedArea}
-                  onChange={(e) => {
-                    setSelectedArea(e.target.value);
-                    setTimeout(() => catalogSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
-                  }}
-                  style={{
-                    height: '28px',
-                    padding: '0 8px',
-                    maxWidth: '92px',
-                    borderRadius: '999px',
-                    border: '1px solid rgba(255, 255, 255, 0.2)',
-                    background: 'rgba(255, 255, 255, 0.15)',
-                    color: '#F6F3EE',
-                    fontSize: '0.7rem',
-                    fontWeight: 600,
-                    outline: 'none',
-                    cursor: 'pointer',
-                    backdropFilter: 'blur(8px)',
-                    flexShrink: 0
-                  }}
-                >
-                  <option value="" style={{ background: '#252522', color: '#F6F3EE' }}>Mekân Tipi</option>
-                  <option value="Banyo">Banyo</option>
-                  <option value="Mutfak">Mutfak</option>
-                  <option value="Salon">Salon &amp; Yaşam Alanı</option>
-                  <option value="Teras" style={{ background: '#252522', color: '#F6F3EE' }}>Dış Mekân / Teras</option>
-                </select>
-              </div>
-            </div>
-            </div>
-
-            {/* SECTION C: HIZLI KEŞİF & DOKU KATEGORİLERİ */}
-            <section
-              id="quick-discovery-section"
-              style={{
-                background: 'var(--sb-bg-secondary, #EAE5DC)',
-                border: '1px solid var(--sb-border, #E5DED3)',
-                borderRadius: '22px',
-                padding: 'clamp(18px, 2.5vw, 26px)',
-                marginBottom: '32px'
-              }}
-            >
-            {/* 4 QUICK ACTION CARDS - Matching Image 1 */}
-            <div className="clean-quick-nav-cards">
-              {/* Card 1: Seramik Bul */}
-              <div 
-                className="clean-nav-card-item"
-                onClick={() => {
-                  const catalogEl = document.querySelector('.categories-showcase-container') || document.querySelector('.categories-wrapper');
-                  if (catalogEl) catalogEl.scrollIntoView({ behavior: 'smooth' });
-                  else window.scrollTo({ top: 500, behavior: 'smooth' });
-                }}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.scrollTo({ top: 500, behavior: 'smooth' }); } }}
-                title="Seramik Modellerini Keşfet"
-              >
-                <div className="clean-nav-card-icon">
-                  <BrickWall size={26} strokeWidth={2.2} />
-                </div>
-                <span className="clean-nav-card-title">Seramik<br />Bul</span>
-              </div>
-
-              {/* Card 2: 3D Tasarım Yap */}
-              <div 
-                className="clean-nav-card-item"
-                onClick={() => {
-                  setActiveTab('studio');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveTab('studio'); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}
-                title="3D Mekân ve Seramik Tasarım Stüdyosu"
-              >
-                <div className="clean-nav-card-icon">
-                  <PaintRoller size={26} strokeWidth={2.2} />
-                </div>
-                <span className="clean-nav-card-title">3D Tasarım<br />Yap</span>
-              </div>
-
-              {/* Card 3: Fotoğraftan Bul */}
-              <div 
-                className="clean-nav-card-item"
-                onClick={() => {
-                  document.getElementById('clean-hero-visual-search-input')?.click();
-                }}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); document.getElementById('clean-hero-visual-search-input')?.click(); } }}
-                title="Fotoğraf Yükleyerek Seramik Bul (Seramik Shazam)"
-              >
-                <div className="clean-nav-card-icon">
-                  <Camera size={26} strokeWidth={2.2} />
-                </div>
-                <span className="clean-nav-card-title">Fotoğraftan<br />Bul</span>
-              </div>
-
-              {/* Card 4: Bayi Bul */}
-              <div 
-                className="clean-nav-card-item"
-                onClick={() => {
-                  setActiveTab('dealers');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveTab('dealers'); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}
-                title="En Yakın Yetkili Seramik Bayisini Bul"
-              >
-                <div className="clean-nav-card-icon">
-                  <MapPin size={26} strokeWidth={2.2} />
-                </div>
-                <span className="clean-nav-card-title">Bayi<br />Bul</span>
-              </div>
-            </div>
+            {/* REFERENCE LUXURY HERO + VITRIN + FILTER BAR + 5 ACTION CARDS + POPULAR COLORS */}
+            <LuxuryReferenceHero
+              visibleVitrinCards={visibleVitrinCards}
+              displayVitrinItems={displayVitrinItems}
+              vitrinIndex={vitrinIndex}
+              setVitrinIndex={setVitrinIndex}
+              handleVitrinItemClick={handleVitrinItemClick}
+              brands={brands}
+              selectedBrand={selectedBrand}
+              setSelectedBrand={setSelectedBrand}
+              selectedStyle={selectedStyle}
+              setSelectedStyle={setSelectedStyle}
+              selectedSize={selectedSize}
+              setSelectedSize={setSelectedSize}
+              selectedColor={selectedColor}
+              setSelectedColor={setSelectedColor}
+              searchQuery={searchQuery}
+              setSearchQuery={setSearchQuery}
+              searchSuggestions={searchSuggestions}
+              showSuggestions={showSuggestions}
+              setShowSuggestions={setShowSuggestions}
+              handleProductCardClick={handleProductCardClick}
+              handleVisualSearch={handleVisualSearch}
+              visualSearchLoading={visualSearchLoading}
+              weeklyProducts={weeklyProducts}
+              products={products}
+              setActiveTab={setActiveTab}
+              setShowHowItWorksModal={setShowHowItWorksModal}
+              onScrollToCatalog={() => catalogSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            />
 
             {/* Collapsible Metraj & Maliyet Robotu Container */}
             {showCalculatorWidget && (
@@ -5332,17 +4684,17 @@ export default function Home() {
                 <div className="calculator-wrapper-header">
                   <div className="calc-header-left">
                     <FileText size={18} style={{ color: 'var(--accent-gold)' }} />
-                    <h4>Akıllı Maliyet & Metraj Robotu</h4>
+                    <h4>Akıllı Maliyet &amp; Metraj Robotu</h4>
                   </div>
-                  <button 
-                    type="button" 
+                  <button
+                    type="button"
                     onClick={() => setShowCalculatorWidget(false)}
                     className="calc-close-btn"
                   >
                     Kapat ✕
                   </button>
                 </div>
-                <TileCalculatorWidget 
+                <TileCalculatorWidget
                   onGoToDealers={(summary) => {
                     try {
                       localStorage.setItem('seramikbak_metraj_quote', JSON.stringify(summary));
@@ -5351,110 +4703,6 @@ export default function Home() {
                 />
               </div>
             )}
-
-            {/* Categories & 3D Showcase Section */}
-            <div className="categories-showcase-container">
-              {/* Circular Categories List */}
-              <div className="circular-categories-row">
-                <button 
-                  onClick={() => { setSelectedStyle(''); setSelectedColor(''); setSelectedSize(''); setSearchQuery(''); }} 
-                  className={`category-circle-btn ${selectedStyle === '' && selectedColor === '' && selectedSize === '' ? 'active' : ''}`}
-                >
-                  <div className="category-circle-icon-wrapper flat-bg-gold">
-                    <Layers2 size={18} />
-                  </div>
-                  <span>{t('all') || 'Tümü'}</span>
-                </button>
-
-                <button 
-                  onClick={() => { setSearchQuery(''); setSelectedStyle('Mermer'); setTimeout(() => catalogSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); }} 
-                  className={`category-circle-btn ${selectedStyle === 'Mermer' ? 'active' : ''}`}
-                >
-                  <div className="category-circle-icon-wrapper marble-pattern-bg" />
-                  <span>{translateStyle('Mermer') || 'Mermer'}</span>
-                </button>
-
-                <button 
-                  onClick={() => { setSearchQuery(''); setSelectedStyle('Beton'); setTimeout(() => catalogSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); }} 
-                  className={`category-circle-btn ${selectedStyle === 'Beton' ? 'active' : ''}`}
-                >
-                  <div className="category-circle-icon-wrapper concrete-pattern-bg" />
-                  <span>{translateStyle('Beton') || 'Beton'}</span>
-                </button>
-
-                <button 
-                  onClick={() => { setSearchQuery(''); setSelectedStyle('Ahşap'); setTimeout(() => catalogSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); }} 
-                  className={`category-circle-btn ${selectedStyle === 'Ahşap' ? 'active' : ''}`}
-                >
-                  <div className="category-circle-icon-wrapper wood-pattern-bg" />
-                  <span>{translateStyle('Ahşap') || 'Ahşap'}</span>
-                </button>
-
-                <button 
-                  onClick={() => { setSearchQuery(''); setSelectedStyle('Doğal Taş'); setTimeout(() => catalogSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); }} 
-                  className={`category-circle-btn ${selectedStyle === 'Doğal Taş' || selectedStyle === 'Taş' ? 'active' : ''}`}
-                >
-                  <div className="category-circle-icon-wrapper stone-pattern-bg" />
-                  <span>{translateStyle('Taş') || 'Doğal Taş'}</span>
-                </button>
-
-                <button 
-                  onClick={() => { setSearchQuery(''); setSelectedStyle('Traverten'); setTimeout(() => catalogSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); }} 
-                  className={`category-circle-btn ${selectedStyle === 'Traverten' ? 'active' : ''}`}
-                >
-                  <div className="category-circle-icon-wrapper travert-pattern-bg" />
-                  <span>{translateStyle('Traverten') || 'Traverten'}</span>
-                </button>
-
-                <button 
-                  className={`category-circle-btn ${selectedStyle === 'Mozaik' ? 'active' : ''}`} 
-                  onClick={() => { setSearchQuery(''); setSelectedStyle('Mozaik'); setTimeout(() => catalogSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); }}
-                >
-                  <div className="category-circle-icon-wrapper mosaic-pattern-bg" />
-                  <span>{translateStyle('Mozaik') || 'Mozaik'}</span>
-                </button>
-
-                <button 
-                  className={`category-circle-btn ${selectedStyle === 'Dekor' ? 'active' : ''}`} 
-                  onClick={() => { setSearchQuery(''); setSelectedStyle('Dekor'); setTimeout(() => catalogSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); }}
-                >
-                  <div className="category-circle-icon-wrapper decor-pattern-bg" />
-                  <span>{translateStyle('Dekoratif') || 'Dekor'}</span>
-                </button>
-
-                <button 
-                  className={`category-circle-btn ${selectedColor === 'Gri' ? 'active' : ''}`} 
-                  onClick={() => { setSearchQuery(''); setSelectedColor('Gri'); setTimeout(() => catalogSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); }}
-                >
-                  <div className="category-circle-icon-wrapper flat-grey-bg" />
-                  <span>{translateStyle('Düz Renk') || 'Düz Renk'}</span>
-                </button>
-
-                <button 
-                  className="category-circle-btn" 
-                  onClick={() => { setActiveTab('studio'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                >
-                  <div className="category-circle-icon-wrapper wireframe-bg" />
-                  <span>{t('navStudio') || '3D Tasarım'}</span>
-                </button>
-              </div>
-            </div>
-            </section>
-
-            {/* SECTION 6: AI İLE MEKÂNINI TASARLA */}
-            <AiDesignShowcaseSection
-              onOpenStudio={() => {
-                setActiveTab('studio');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-            />
-
-            {/* SECTION 7: POPÜLER SERAMİK KOLEKSİYONLARI */}
-            <PopularCollectionsSection
-              onSelectCollection={(title, filterType, filterVal) => {
-                handleTagClick(title, filterType, filterVal);
-              }}
-            />
 
             {/* SECTION 8: LİDER SERAMİK MARKALARI */}
             <LeadingBrandsSection
@@ -6411,13 +5659,6 @@ export default function Home() {
 
             {/* SECTION 11: MİMARLAR VE PROFESYONELLER */}
             <ArchitectsProfessionalsSection />
-
-            {/* SECTION 14: İLHAM GALERİSİ */}
-            <InspirationGallerySection
-              onSelectInspiration={(query, filterType, filterVal) => {
-                handleTagClick(query, filterType, filterVal);
-              }}
-            />
 
             {/* SECTION 9, 13 & 15: NASIL ÇALIŞIR, GÜVEN & SIKÇA SORULAN SORULAR (TRUST & FAQ SCHEMA) */}
             <HomeTrustFaqSection onNavigateToStudio={() => { setActiveTab('studio'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
@@ -9126,6 +8367,7 @@ export default function Home() {
               <li><Link href="/yasal?tab=kvkk">KVKK</Link></li>
               <li><Link href="/yasal?tab=gizlilik">Gizlilik</Link></li>
               <li><Link href="/yasal?tab=kullanim">Kullanım Koşulları</Link></li>
+              <li><Link href="/yasal/hak-ihlali-bildirimi">Hak İhlali Bildirimi</Link></li>
             </ul>
           </div>
 
@@ -9136,7 +8378,7 @@ export default function Home() {
           <div className="disclaimer-badge">
             <span className="disclaimer-icon">⚖️</span>
             <p>
-              <strong>Marka ve Bağımsızlık Bildirimi:</strong> Sitede ve dijital kataloglarda yer alan tüm üretici marka adları, şirket logoları, model serileri ve tescilli ticari markalar ilgili üretici hak sahiplerine aittir. SeramikBak, 6769 sayılı Sınai Mülkiyet Kanunu m. 7/5 uyarınca dürüstçe ve tasviri kullanım kapsamında bağımsız bir dijital tanıtım, sergi, karşılaştırma ve 3D görselleştirme teknolojisi platformudur; adı geçen markalarla doğrudan veya resmi bir ortaklık, distribütörlük ya da temsilcilik bağı bulunmamaktadır.
+              <strong>Marka ve Bağımsızlık Bildirimi:</strong> Sitede ve dijital kataloglarda yer alan tüm üretici marka adları, şirket logoları, model serileri ve tescilli ticari markalar ilgili üretici hak sahiplerine aittir. SeramikBak, 6769 sayılı Sınai Mülkiyet Kanunu m. 7/5 uyarınca dürüstçe ve tasviri kullanım kapsamında bağımsız bir dijital tanıtım, sergi, karşılaştırma ve 3D görselleştirme teknolojisi platformudur; adı geçen markalarla doğrudan veya resmi bir ortaklık, distribütörlük ya da temsilcilik bağı bulunmamaktadır. Ürün görsellerinin hakları ilgili hak sahiplerine aittir; hak sahibiyseniz içeriğin kaldırılması veya düzeltilmesi için <Link href="/yasal/hak-ihlali-bildirimi" style={{ color: '#d4af37', textDecoration: 'underline' }}>hak ihlali bildirimi</Link> yapabilirsiniz.
             </p>
           </div>
         </div>

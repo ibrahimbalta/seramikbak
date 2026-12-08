@@ -38,11 +38,13 @@ export async function GET(request) {
       );
     }
 
-    // 2. Fetch SaaS subscription details (fetch most recent config, regardless of status, so we see pending requests)
-    const saas = await prisma.saaSConfig.findFirst({
-      where: { brandId },
-      orderBy: { expiresAt: 'desc' }
-    });
+    // 2. All registered brands receive Full Package (ENTERPRISE) free of charge
+    const saas = {
+      plan: 'ENTERPRISE',
+      status: 'ACTIVE',
+      expiresAt: null,
+      isFreeFullPlan: true
+    };
 
     // 3. Fetch Leads for dealers under this brand
     const leadsCount = await prisma.lead.count({
@@ -177,13 +179,7 @@ export async function GET(request) {
 
     return NextResponse.json({
       brandName: brand.name,
-      saas: saas ? {
-        plan: saas.plan,
-        status: saas.status,
-        expiresAt: saas.expiresAt,
-        pendingPlan: saas.pendingPlan,
-        pendingStatus: saas.pendingStatus
-      } : { plan: 'BASIC', status: 'ACTIVE', expiresAt: 'N/A' },
+      saas,
       summary: {
         totalViews,
         totalClicks,
