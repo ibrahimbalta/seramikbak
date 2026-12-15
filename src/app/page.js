@@ -94,7 +94,7 @@ import HomeHeader from '@/components/home/HomeHeader';
 import HomeHero from '@/components/home/HomeHero';
 import HomeFeatureStrip from '@/components/home/HomeFeatureStrip';
 import HomeBrands from '@/components/home/HomeBrands';
-import HomeStyles from '@/components/home/HomeStyles';
+import HomeVitrinStrip from '@/components/home/HomeVitrinStrip';
 import HomeFinder from '@/components/home/HomeFinder';
 import HomeEcosystemShowcase from '@/components/home/HomeEcosystemShowcase';
 import HomeDealerFinder from '@/components/home/HomeDealerFinder';
@@ -4032,7 +4032,12 @@ export default function Home() {
                 }}
               />
 
-              <HomeStyles onSelect={applyPresetFilter} />
+              <HomeVitrinStrip
+                visibleVitrinCards={visibleVitrinCards}
+                displayVitrinItems={displayVitrinItems}
+                setVitrinIndex={setVitrinIndex}
+                handleVitrinItemClick={handleVitrinItemClick}
+              />
 
               {showCalculatorWidget && (
                 <div ref={calculatorSectionRef} className="sbh-container" style={{ paddingTop: "16px", paddingBottom: "16px" }}>

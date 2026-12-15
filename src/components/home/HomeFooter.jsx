@@ -191,7 +191,7 @@ export default function HomeFooter({ setActiveTab, onScrollToSection }) {
                   className="sbh-footer-link"
                   onClick={() => {
                     setActiveTab?.('search');
-                    setTimeout(() => onScrollToSection?.('sbh-styles'), 80);
+                    setTimeout(() => onScrollToSection?.('sbh-vitrin'), 80);
                   }}
                 >
                   Koleksiyonlar
