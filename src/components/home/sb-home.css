@@ -1887,3 +1887,288 @@
     padding: 16px 18px !important;
   }
 }
+
+/* ==========================================================================
+   HERO CTA BUTTONS & SEARCH ROW STRUCTURE (DESKTOP + MOBILE SYMMETRY)
+   ========================================================================== */
+.sbh-hero-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sbh-hero-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #B58B35 0%, #C69C43 100%);
+  color: #FFFFFF;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(181, 139, 53, 0.35);
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.sbh-hero-btn-primary:hover {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+
+.sbh-hero-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #0F172A;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.sbh-hero-btn-secondary:hover {
+  background: #F8FAFC;
+  transform: translateY(-1px);
+}
+
+.sbh-search-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.sbh-search-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sbh-chips-row {
+  scrollbar-width: none;
+}
+
+.sbh-chips-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================================================
+   MOBILE UX & SYMMETRY OVERRIDES (<= 768px)
+   Zero overlap, symmetrical buttons, crisp spacing, thumb-friendly touch targets
+   ========================================================================== */
+@media (max-width: 768px) {
+  .sbh-header-inner {
+    height: 58px !important;
+    padding: 0 14px !important;
+  }
+
+  /* Hero: natural height, ZERO text clipping, ZERO search overlap */
+  .sbh-hero {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 28px 0 32px !important;
+  }
+
+  .sbh-hero-content {
+    padding: 0 16px !important;
+  }
+
+  .sbh-hero-h1 {
+    font-size: 1.85rem !important;
+    line-height: 1.12 !important;
+    margin-bottom: 10px !important;
+  }
+
+  .sbh-hero-sub {
+    font-size: 0.88rem !important;
+    line-height: 1.5 !important;
+    margin-bottom: 18px !important;
+  }
+
+  .sbh-hero-cta-row {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  .sbh-hero-btn-primary,
+  .sbh-hero-btn-secondary {
+    width: 100% !important;
+    height: 44px !important;
+    border-radius: 12px !important;
+    font-size: 0.86rem !important;
+    padding: 0 16px !important;
+  }
+
+  /* Search box: sits cleanly BELOW hero, never overlaps buttons */
+  .sbh-search-wrap {
+    margin-top: 0 !important;
+    padding: 14px 0 16px !important;
+    background: #F8FAFC !important;
+  }
+
+  .sbh-search-pill {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 12px !important;
+    gap: 10px !important;
+    border-radius: 14px !important;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06) !important;
+  }
+
+  .sbh-search-input-row {
+    width: 100% !important;
+    background: #F8FAFC !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 10px !important;
+    padding: 0 8px 0 12px !important;
+    height: 44px !important;
+  }
+
+  .sbh-search-input {
+    height: 42px !important;
+    font-size: 0.86rem !important;
+    flex: 1 !important;
+    width: auto !important;
+  }
+
+  .sbh-search-actions-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .sbh-search-cat-select {
+    width: 100% !important;
+    height: 42px !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 10px !important;
+    background: #F8FAFC !important;
+    padding: 0 10px !important;
+    font-size: 0.82rem !important;
+  }
+
+  .sbh-search-submit {
+    width: 100% !important;
+    height: 42px !important;
+    border-radius: 10px !important;
+    padding: 0 12px !important;
+    font-size: 0.84rem !important;
+  }
+
+  /* Single-line crisp scrollable chips, zero scrollbar */
+  .sbh-chips-row {
+    margin-top: 12px !important;
+    gap: 8px !important;
+    padding: 2px 0 !important;
+  }
+
+  .sbh-chip {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    padding: 6px 12px 6px 6px !important;
+    font-size: 0.76rem !important;
+  }
+
+  /* Feature Strip: symmetrical 2x2 white cards */
+  .sbh-features-band {
+    background: #F8FAFC !important;
+    border-top: none !important;
+    padding: 6px 0 16px !important;
+  }
+
+  .sbh-features-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+  }
+
+  .sbh-feature-item {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 12px !important;
+    padding: 12px !important;
+    justify-content: flex-start !important;
+    font-size: 0.76rem !important;
+    line-height: 1.3 !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03) !important;
+  }
+
+  /* Compact symmetrical sections on mobile */
+  .sbh-section {
+    padding: 22px 0 !important;
+  }
+
+  .sbh-sec-head {
+    margin-bottom: 14px !important;
+    gap: 10px !important;
+  }
+
+  .sbh-sec-title {
+    font-size: 1.12rem !important;
+  }
+
+  .sbh-brand-card {
+    width: 142px !important;
+    height: 60px !important;
+    padding: 10px 14px !important;
+  }
+
+  .sbh-brand-card img {
+    height: 22px !important;
+    max-width: 106px !important;
+  }
+
+  .sbh-style-card {
+    aspect-ratio: 4 / 3 !important;
+  }
+
+  .sbh-style-label {
+    font-size: 0.86rem !important;
+    left: 12px !important;
+    bottom: 10px !important;
+  }
+
+  /* Catalog mobile symmetry */
+  .sbh-home .results-header-new {
+    padding: 12px 14px !important;
+    margin-bottom: 12px !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+
+  .sbh-home .products-grid-new {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .sbh-home .product-card-new {
+    border-radius: 12px !important;
+  }
+
+  /* Keep floating SB Asistan button cleanly above the mobile bottom nav */
+  .ai-assistant-fab,
+  .floating-ai-btn {
+    bottom: 84px !important;
+    right: 12px !important;
+  }
+}

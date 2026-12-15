@@ -179,28 +179,13 @@ export default function HomeHero({
                 Modern ve ilham verici tasarımlar arasından seçim yapın, mekânınızı 3D olarak görselleştirin ve hemen teklif alın.
               </p>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+              <div className="sbh-hero-cta-row">
                 <button
                   type="button"
+                  className="sbh-hero-btn-primary"
                   onClick={() => {
                     setActiveTab?.('studio');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '9px',
-                    height: '46px',
-                    padding: '0 24px',
-                    borderRadius: '999px',
-                    background: 'linear-gradient(135deg, #B58B35 0%, #C69C43 100%)',
-                    color: '#FFFFFF',
-                    border: 'none',
-                    fontFamily: 'var(--font-body)',
-                    fontSize: '0.88rem',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    boxShadow: '0 8px 22px rgba(181, 139, 53, 0.35)'
                   }}
                 >
                   <Box size={16} />
@@ -210,23 +195,8 @@ export default function HomeHero({
 
                 <button
                   type="button"
+                  className="sbh-hero-btn-secondary"
                   onClick={() => setShowHowItWorksModal?.(true)}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    height: '46px',
-                    padding: '0 22px',
-                    borderRadius: '999px',
-                    background: '#FFFFFF',
-                    color: '#0F172A',
-                    border: 'none',
-                    fontFamily: 'var(--font-body)',
-                    fontSize: '0.88rem',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    boxShadow: '0 6px 18px rgba(15, 23, 42, 0.16)'
-                  }}
                 >
                   <Play size={14} />
                   <span>Nasıl Kullanılır?</span>
@@ -275,82 +245,88 @@ export default function HomeHero({
       <div className="sbh-search-wrap">
         <div className="sbh-container" ref={boxRef}>
           <form onSubmit={handleSubmit} className="sbh-search-pill">
-            <Search size={18} color="#64748B" style={{ flexShrink: 0 }} />
-            <input
-              ref={searchInputRef}
-              type="text"
-              className="sbh-search-input"
-              placeholder="Marka, model, renk veya ürün kodu ara..."
-              value={searchQuery}
-              onChange={(e) => {
-                setSearchQuery(e.target.value);
-                setShowSuggestions?.(true);
-              }}
-              onFocus={() => setShowSuggestions?.(true)}
-              aria-label="Seramik ara"
-            />
+            <div className="sbh-search-input-row">
+              <Search size={18} color="#64748B" style={{ flexShrink: 0 }} />
+              <input
+                ref={searchInputRef}
+                type="text"
+                className="sbh-search-input"
+                placeholder="Marka, model, renk veya ürün kodu ara..."
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setShowSuggestions?.(true);
+                }}
+                onFocus={() => setShowSuggestions?.(true)}
+                aria-label="Seramik ara"
+              />
 
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                aria-label="Aramayı temizle"
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Aramayı temizle"
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    color: '#64748B',
+                    cursor: 'pointer',
+                    padding: '4px',
+                    display: 'inline-flex',
+                    flexShrink: 0
+                  }}
+                >
+                  <X size={15} />
+                </button>
+              )}
+
+              <label
+                htmlFor="sbh-visual-search-input"
+                title="Fotoğraftan Seramik Bul"
                 style={{
-                  background: 'none',
-                  border: 'none',
-                  color: '#64748B',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: '34px',
+                  height: '34px',
+                  borderRadius: '8px',
                   cursor: 'pointer',
-                  padding: '4px',
-                  display: 'inline-flex'
+                  color: '#B58B35',
+                  background: 'rgba(181, 139, 53, 0.08)',
+                  flexShrink: 0
                 }}
               >
-                <X size={15} />
-              </button>
-            )}
-
-            <label
-              htmlFor="sbh-visual-search-input"
-              title="Fotoğraftan Seramik Bul"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: '34px',
-                height: '34px',
-                borderRadius: '8px',
-                cursor: 'pointer',
-                color: '#B58B35',
-                flexShrink: 0
-              }}
-            >
-              {visualSearchLoading ? <Loader2 size={16} className="animate-spin" /> : <Camera size={17} />}
-            </label>
-            <input
-              id="sbh-visual-search-input"
-              type="file"
-              accept="image/*"
-              onChange={handleVisualSearch}
-              style={{ display: 'none' }}
-            />
+                {visualSearchLoading ? <Loader2 size={16} className="animate-spin" /> : <Camera size={17} />}
+              </label>
+              <input
+                id="sbh-visual-search-input"
+                type="file"
+                accept="image/*"
+                onChange={handleVisualSearch}
+                style={{ display: 'none' }}
+              />
+            </div>
 
             <span className="sbh-search-divider" aria-hidden="true" />
 
-            <select
-              aria-label="Kategori seçin"
-              className="sbh-search-cat-select"
-              value={selectedArea}
-              onChange={(e) => setSelectedArea(e.target.value)}
-            >
-              <option value="">Tüm Kategoriler</option>
-              {AREAS.map((a) => (
-                <option key={a} value={a}>{a}</option>
-              ))}
-            </select>
+            <div className="sbh-search-actions-row">
+              <select
+                aria-label="Kategori seçin"
+                className="sbh-search-cat-select"
+                value={selectedArea}
+                onChange={(e) => setSelectedArea(e.target.value)}
+              >
+                <option value="">Tüm Kategoriler</option>
+                {AREAS.map((a) => (
+                  <option key={a} value={a}>{a}</option>
+                ))}
+              </select>
 
-            <button type="submit" className="sbh-search-submit">
-              <Search size={15} />
-              <span>Seramik Ara</span>
-            </button>
+              <button type="submit" className="sbh-search-submit">
+                <Search size={15} />
+                <span>Seramik Ara</span>
+              </button>
+            </div>
 
             {/* Live Search Suggestions */}
             {showSuggestions && searchQuery.trim().length >= 2 && searchSuggestions.length > 0 && (
