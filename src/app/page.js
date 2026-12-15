@@ -8412,14 +8412,14 @@ export default function Home() {
           <span style={{ whiteSpace: 'nowrap', fontSize: '0.60rem', display: 'block', width: '100%', textAlign: 'center' }}>Bayiler</span>
         </button>
 
-        <button 
-          className={`mobile-nav-item ${showMobileMenu ? 'active' : ''}`} 
-          onClick={() => setShowMobileMenu(!showMobileMenu)}
-          style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}
+        <Link
+          href="/proje-talep"
+          className="mobile-nav-item"
+          style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', textDecoration: 'none' }}
         >
-          <MenuIcon size={19} />
-          <span style={{ whiteSpace: 'nowrap', fontSize: '0.60rem', display: 'block', width: '100%', textAlign: 'center' }}>Menü</span>
-        </button>
+          <Building2 size={19} />
+          <span style={{ whiteSpace: 'nowrap', fontSize: '0.60rem', display: 'block', width: '100%', textAlign: 'center' }}>Proje</span>
+        </Link>
       </div>
 
       {/* 🏆 WEEKLY PODIUM SPOTLIGHT SHOWCASE MODAL */}

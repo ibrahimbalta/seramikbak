@@ -324,7 +324,7 @@ export default function HomeHero({
 
               <button type="submit" className="sbh-search-submit">
                 <Search size={15} />
-                <span>Seramik Ara</span>
+                <span>Ara</span>
               </button>
             </div>
 
