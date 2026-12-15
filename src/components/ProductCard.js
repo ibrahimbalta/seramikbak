@@ -106,13 +106,13 @@ export default function ProductCard({
                 onClick={(e) => { e.stopPropagation(); onAddToCart(product); }}
                 title={isInCart ? t('inCart') : t('addQuote')}
                 style={{
-                  height: '26px',
-                  minWidth: '58px',
-                  padding: '0 8px',
+                  height: '28px',
+                  minWidth: '62px',
+                  padding: '0 10px',
                   boxSizing: 'border-box',
-                  background: isInCart ? '#059669' : '#fffbeb',
-                  color: isInCart ? '#ffffff' : '#967434',
-                  border: isInCart ? '1px solid #059669' : '1px solid rgba(179, 142, 71, 0.35)',
+                  background: isInCart ? '#059669' : 'linear-gradient(135deg, #B58B35 0%, #C69C43 100%)',
+                  color: '#ffffff',
+                  border: 'none',
                   borderRadius: '8px',
                   fontSize: '0.68rem',
                   fontWeight: '700',
@@ -122,6 +122,7 @@ export default function ProductCard({
                   justifyContent: 'center',
                   whiteSpace: 'nowrap',
                   flexShrink: 0,
+                  boxShadow: isInCart ? 'none' : '0 2px 6px rgba(181, 139, 53, 0.25)',
                   transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)'
                 }}
               >
@@ -133,13 +134,13 @@ export default function ProductCard({
               onClick={(e) => { e.stopPropagation(); toggleCompareProduct(product); }}
               title={t('comparePrices')}
               style={{
-                height: '26px',
+                height: '28px',
                 minWidth: '58px',
-                padding: '0 8px',
+                padding: '0 9px',
                 boxSizing: 'border-box',
-                background: isCompared ? '#0f172a' : '#f8fafc',
-                color: isCompared ? '#ffffff' : '#475569',
-                border: isCompared ? '1px solid #0f172a' : '1px solid #e2e8f0',
+                background: isCompared ? '#0F172A' : '#F8FAFC',
+                color: isCompared ? '#ffffff' : '#334155',
+                border: isCompared ? '1px solid #0F172A' : '1px solid #E2E8F0',
                 borderRadius: '8px',
                 fontSize: '0.68rem',
                 fontWeight: '700',

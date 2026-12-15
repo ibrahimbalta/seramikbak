@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 165 40" width="165" height="40">
+  <polygon points="18,9 29,20 18,31 7,20" fill="#B58B35"/>
+  <polygon points="18,14 24,20 18,26 12,20" fill="#FFFFFF"/>
+  <text x="36" y="25" font-family="Inter, Outfit, Arial, sans-serif" font-size="17" font-weight="800" letter-spacing="1.2" fill="#0F172A">HİTİT</text>
+  <text x="92" y="25" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.4" fill="#64748B">SERAMİK</text>
+</svg>

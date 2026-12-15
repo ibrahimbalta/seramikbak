@@ -13,9 +13,12 @@ export default function MapComponent({ dealers = [], userCoords = null, activeDe
 
     let isMounted = true;
 
+    (async () => {
     try {
-      // Load Leaflet dynamically
-      const L = require('leaflet');
+      // Load Leaflet dynamically using ESM import (compatible with "type": "module")
+      const leafletMod = await import('leaflet');
+      const L = leafletMod.default || leafletMod;
+      if (!isMounted || !mapRef.current) return;
 
       // Fix default icon path issues in Next.js
       delete L.Icon.Default.prototype._getIconUrl;
@@ -185,6 +188,7 @@ export default function MapComponent({ dealers = [], userCoords = null, activeDe
     } catch (err) {
       console.warn('Leaflet Map Error handled gracefully:', err);
     }
+    })();
 
     return () => {
       isMounted = false;

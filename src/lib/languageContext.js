@@ -7,20 +7,48 @@ const LanguageContext = createContext();
 
 const SUPPORTED_LANGUAGES = ['tr', 'en', 'de', 'ar', 'ru', 'fr', 'es'];
 
+// Guard React DOM reconciliation against Google Translate <font> node mutations
+if (typeof window !== 'undefined' && typeof Node === 'function' && Node.prototype && !window.__sbDomGuardApplied) {
+  window.__sbDomGuardApplied = true;
+  const originalRemoveChild = Node.prototype.removeChild;
+  Node.prototype.removeChild = function (child) {
+    if (child && child.parentNode !== this) {
+      return child;
+    }
+    return originalRemoveChild.apply(this, arguments);
+  };
+  const originalInsertBefore = Node.prototype.insertBefore;
+  Node.prototype.insertBefore = function (newNode, referenceNode) {
+    if (referenceNode && referenceNode.parentNode !== this) {
+      return newNode;
+    }
+    return originalInsertBefore.apply(this, arguments);
+  };
+}
+
 /**
  * Synchronizes Google Translate cookie so the entire DOM across all components,
  * cards, forms, and footers gets translated automatically.
  */
 function setGoogleTranslateCookie(targetLang) {
   if (typeof document === 'undefined') return;
-  const cookieValue = targetLang === 'tr' ? '/tr/tr' : `/tr/${targetLang}`;
-
   const host = window.location.hostname;
-  // Clear any existing cookie
+
+  // Always clear any stale googtrans cookie first
   document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
   document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${host};`;
+  if (host.includes('.')) {
+    const parts = host.split('.');
+    if (parts.length >= 2) {
+      const rootDomain = parts.slice(-2).join('.');
+      document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.${rootDomain};`;
+    }
+  }
 
-  // Set fresh cookie
+  // For Turkish (native page language), leave cookie cleared and do NOT invoke Google Translate
+  if (targetLang === 'tr') return;
+
+  const cookieValue = `/tr/${targetLang}`;
   document.cookie = `googtrans=${cookieValue}; path=/; max-age=31536000`;
   document.cookie = `googtrans=${cookieValue}; path=/; domain=${host}; max-age=31536000`;
 
@@ -33,11 +61,42 @@ function setGoogleTranslateCookie(targetLang) {
   }
 }
 
+function ensureGoogleTranslateLoaded() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  if (document.getElementById('google-translate-script')) return;
+
+  window.googleTranslateElementInit = function () {
+    try {
+      if (window.google && window.google.translate) {
+        new window.google.translate.TranslateElement(
+          {
+            pageLanguage: 'tr',
+            includedLanguages: 'tr,en,de,ar,ru,fr,es',
+            autoDisplay: false
+          },
+          'google_translate_element'
+        );
+      }
+    } catch (e) {
+      console.debug('Translate init failed:', e);
+    }
+  };
+
+  const script = document.createElement('script');
+  script.id = 'google-translate-script';
+  script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+  script.async = true;
+  document.body.appendChild(script);
+}
+
 /**
  * Triggers Google Translate hidden dropdown element to change the page language in real-time.
  */
 function triggerGoogleTranslateDOM(targetLang) {
   if (typeof document === 'undefined') return;
+  if (targetLang === 'tr') return;
+
+  ensureGoogleTranslateLoaded();
 
   const performChange = () => {
     const select = document.querySelector('.goog-te-combo');
@@ -52,7 +111,6 @@ function triggerGoogleTranslateDOM(targetLang) {
   };
 
   if (!performChange()) {
-    // If Google Translate element is still initializing, retry briefly
     let attempts = 0;
     const interval = setInterval(() => {
       attempts++;
@@ -187,6 +245,14 @@ export function LanguageProvider({ children }) {
     const ua = (navigator.userAgent || '').toLowerCase();
     const isBot = /bot|googlebot|bingbot|slurp|duckduckbot|baiduspider|yandexbot|sogou|exabot|facebot|ia_archiver|chrome-lighthouse|headlesschrome|audit|crawler/i.test(ua);
     if (isBot) {
+      setLangState('tr');
+      applyLanguageSettings('tr', false);
+      return;
+    }
+
+    // Keep Turkish as default on local development unless user explicitly selected another language
+    const isLocalhost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+    if (isLocalhost) {
       setLangState('tr');
       applyLanguageSettings('tr', false);
       return;

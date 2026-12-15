@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40" width="160" height="40">
+  <rect x="8" y="11" width="18" height="18" rx="3" fill="none" stroke="#0F172A" stroke-width="2.4"/>
+  <rect x="14" y="17" width="6" height="6" fill="#B58B35"/>
+  <text x="34" y="26" font-family="Inter, Outfit, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="0.2" fill="#0F172A">Dura<tspan fill="#B58B35">Tiles</tspan></text>
+</svg>

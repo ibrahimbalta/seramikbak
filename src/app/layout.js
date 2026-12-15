@@ -1,5 +1,6 @@
 import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import "@/components/home/sb-home.css";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -281,6 +282,7 @@ export default function RootLayout({ children }) {
         <meta name="geo.region" content="TR" />
         <meta name="geo.placename" content="Türkiye" />
         <meta name="content-language" content="tr" />
+        <meta name="google" content="notranslate" />
         <meta name="google-site-verification" content="lzFkAOZfa_Y-zaO3BIE_v9ZJIuwdjiFCbx0HapjNy0Y" />
         <script
           type="application/ld+json"
@@ -324,32 +326,6 @@ export default function RootLayout({ children }) {
       </head>
       <body suppressHydrationWarning>
         <div id="google_translate_element" style={{ display: 'none' }} />
-        <Script
-          id="google-translate-init"
-          strategy="lazyOnload"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.googleTranslateElementInit = function() {
-                try {
-                  if (window.google && window.google.translate) {
-                    new window.google.translate.TranslateElement({
-                      pageLanguage: 'tr',
-                      includedLanguages: 'tr,en,de,ar,ru,fr,es',
-                      autoDisplay: false
-                    }, 'google_translate_element');
-                  }
-                } catch(e) {
-                  console.debug('Translate init failed:', e);
-                }
-              };
-            `,
-          }}
-        />
-        <Script
-          id="google-translate-script"
-          src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
-          strategy="lazyOnload"
-        />
         <LanguageProvider>
           {children}
           <CookieBanner />

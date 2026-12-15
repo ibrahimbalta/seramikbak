@@ -29,7 +29,7 @@ export async function GET() {
     const defaultContact = {
       address: 'Kozyatağı Mahallesi, Bayar Caddesi, Plaza 34, Kat: 8, No: 12, Kadıköy / İstanbul, Türkiye',
       email: 'destek@seramikbak.com',
-      phone: '0850 123 45 67',
+      phone: '0545 346 79 86',
       whatsapp: '+90 850 123 45 67'
     };
 

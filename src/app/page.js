@@ -90,6 +90,17 @@ import {
   ArchitectsProfessionalsSection
 } from '@/components/home/ArchitecturalShowroomSections';
 import LuxuryReferenceHero from '@/components/home/LuxuryReferenceHero';
+import HomeHeader from '@/components/home/HomeHeader';
+import HomeHero from '@/components/home/HomeHero';
+import HomeFeatureStrip from '@/components/home/HomeFeatureStrip';
+import HomeBrands from '@/components/home/HomeBrands';
+import HomeStyles from '@/components/home/HomeStyles';
+import HomeFinder from '@/components/home/HomeFinder';
+import HomeEcosystemShowcase from '@/components/home/HomeEcosystemShowcase';
+import HomeDealerFinder from '@/components/home/HomeDealerFinder';
+import HomeProSection from '@/components/home/HomeProSection';
+import HomeFaq from '@/components/home/HomeFaq';
+import HomeFooter from '@/components/home/HomeFooter';
 
 // Dynamically import Room Renovation (Mekânımda Gör & Dene) modal
 const RoomRenovationModal = dynamic(() => import('@/components/RoomRenovationModal'), { 
@@ -805,6 +816,7 @@ export default function Home() {
   const [selectedPhotoTemplate, setSelectedPhotoTemplate] = useState(null);
   const aiFileInputRef = useRef(null);
   const catalogSectionRef = useRef(null);
+  const heroSearchInputRef = useRef(null);
   const calculatorSectionRef = useRef(null);
   const [showCalculatorWidget, setShowCalculatorWidget] = useState(false);
   const [uploadedPhotoPreview, setUploadedPhotoPreview] = useState(null);
@@ -3927,943 +3939,113 @@ export default function Home() {
   ].filter(Boolean).length;
 
   return (
-    <main className="main-layout">
-      {/* 1. LUXURY DARK TOP NAVBAR (MATCHING IMAGE 1) */}
-      <header className="luxury-dark-header">
-        <div className="luxury-header-inner">
-          {/* Brand Logo & Slogan */}
-          <div 
-            className="luxury-header-brand" 
-            onClick={() => { setActiveTab('search'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-          >
-            <div className="luxury-logo-badge">SB</div>
-            <div className="luxury-logo-text-col">
-              <span className="luxury-logo-title">SeramikBak</span>
-              <span className="luxury-logo-subtitle">Türkiye&apos;nin Seramik Arama Motoru</span>
-            </div>
-          </div>
-
-          {/* Desktop Center Navigation Links */}
-          <nav className="luxury-header-nav">
-            <button 
-              type="button" 
-              className={`luxury-nav-link ${activeTab === 'search' ? 'active' : ''}`}
-              onClick={() => { setActiveTab('search'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-            >
-              <HomeIcon size={14} />
-              <span style={{ whiteSpace: 'nowrap' }}>Ana Sayfa</span>
-            </button>
-
-            <button 
-              type="button" 
-              className={`luxury-nav-link ${activeTab === 'studio' ? 'active' : ''}`}
-              onClick={() => { setActiveTab('studio'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-            >
-              <Palette size={14} style={{ color: activeTab === 'studio' ? '#ffffff' : '#c69644' }} />
-              <span>3D Sanal Stüdyo</span>
-            </button>
-
-            <button 
-              type="button" 
-              className={`luxury-nav-link ${activeTab === 'dealers' ? 'active' : ''}`}
-              onClick={() => { setActiveTab('dealers'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-            >
-              <MapPin size={14} style={{ color: activeTab === 'dealers' ? '#ffffff' : '#c69644' }} />
-              <span>Bayi Bul</span>
-            </button>
-
-            {/* Portallar Dropdown (Bayi, Marka, Mimar, B2B Proje) */}
-            <div 
-              className="utility-dropdown-wrapper luxury-dropdown-wrapper"
-              onMouseEnter={() => handleUtilityDropdownOpen('portallar')}
-              onMouseLeave={handleUtilityDropdownClose}
-            >
-              <button 
-                type="button" 
-                className={`luxury-nav-link luxury-dropdown-trigger ${activeUtilityDropdown === 'portallar' ? 'active' : ''}`}
-                onClick={() => toggleUtilityDropdown('portallar')}
-              >
-                <Store size={14} />
-                <span>Portallar</span>
-                <ChevronDown size={11} className={`dropdown-chevron ${activeUtilityDropdown === 'portallar' ? 'rotated' : ''}`} />
-              </button>
-
-              {activeUtilityDropdown === 'portallar' && (
-                <div className="luxury-dark-dropdown-menu animate-fade-in">
-                  <Link href="/bayi" className="luxury-dropdown-item" onClick={() => setActiveUtilityDropdown(null)}>
-                    <div className="dropdown-item-icon blue-icon">
-                      <UserIcon size={14} />
-                    </div>
-                    <div className="dropdown-item-content">
-                      <div className="dropdown-title-row">
-                        <span className="dropdown-item-title">Bayi Portalı</span>
-                        <span className="dropdown-item-badge blue-badge">B2B</span>
-                      </div>
-                      <span className="dropdown-item-desc">Bayi stok borsası ve sipariş paneli</span>
-                    </div>
-                  </Link>
-
-                  <Link href="/marka" className="luxury-dropdown-item" onClick={() => setActiveUtilityDropdown(null)}>
-                    <div className="dropdown-item-icon purple-icon">
-                      <TrendingUp size={14} />
-                    </div>
-                    <div className="dropdown-item-content">
-                      <div className="dropdown-title-row">
-                        <span className="dropdown-item-title">Marka Portalı</span>
-                        <span className="dropdown-item-badge purple-badge">Üretici</span>
-                      </div>
-                      <span className="dropdown-item-desc">Üretici fabrika kataloğu ve analitikler</span>
-                    </div>
-                  </Link>
-
-                  <Link href="/mimar" className="luxury-dropdown-item" onClick={() => setActiveUtilityDropdown(null)}>
-                    <div className="dropdown-item-icon gold-icon" style={{ background: 'rgba(212, 175, 55, 0.15)', color: '#d4af37' }}>
-                      <Compass size={14} />
-                    </div>
-                    <div className="dropdown-item-content">
-                      <div className="dropdown-title-row">
-                        <span className="dropdown-item-title">Mimar Portalı</span>
-                        <span className="dropdown-item-badge gold-badge">ArchStudio</span>
-                      </div>
-                      <span className="dropdown-item-desc">3D BIM, moodboard ve şartname motoru</span>
-                    </div>
-                  </Link>
-
-                  <Link href="/proje-talep" className="luxury-dropdown-item" onClick={() => setActiveUtilityDropdown(null)}>
-                    <div className="dropdown-item-icon amber-icon" style={{ background: 'rgba(245, 158, 11, 0.15)', color: '#f59e0b' }}>
-                      <Building2 size={14} />
-                    </div>
-                    <div className="dropdown-item-content">
-                      <div className="dropdown-title-row">
-                        <span className="dropdown-item-title">Proje Talebi (B2B)</span>
-                        <span className="dropdown-item-badge amber-badge">Teklif</span>
-                      </div>
-                      <span className="dropdown-item-desc">Müteahhit ve toplu alım şartname talepleri</span>
-                    </div>
-                  </Link>
-                </div>
-              )}
-            </div>
-
-            {/* Kurumsal Dropdown (Nasıl Çalışır, Hakkımızda, Outlet, Ustalar, İlham, Global) */}
-            <div 
-              className="utility-dropdown-wrapper luxury-dropdown-wrapper"
-              onMouseEnter={() => handleUtilityDropdownOpen('kurumsal')}
-              onMouseLeave={handleUtilityDropdownClose}
-            >
-              <button 
-                type="button" 
-                className={`luxury-nav-link luxury-dropdown-trigger ${activeUtilityDropdown === 'kurumsal' ? 'active' : ''}`}
-                onClick={() => toggleUtilityDropdown('kurumsal')}
-              >
-                <Info size={14} />
-                <span>Keşfet</span>
-                <ChevronDown size={11} className={`dropdown-chevron ${activeUtilityDropdown === 'kurumsal' ? 'rotated' : ''}`} />
-              </button>
-
-              {activeUtilityDropdown === 'kurumsal' && (
-                <div className="luxury-dark-dropdown-menu animate-fade-in">
-                  <Link href="/outlet" className="luxury-dropdown-item" onClick={() => setActiveUtilityDropdown(null)}>
-                    <div className="dropdown-item-icon" style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#ef4444' }}>
-                      <Sparkles size={14} />
-                    </div>
-                    <div className="dropdown-item-content">
-                      <div className="dropdown-title-row">
-                        <span className="dropdown-item-title">Outlet &amp; Fırsatlar</span>
-                        <span className="dropdown-item-badge amber-badge">Fırsat</span>
-                      </div>
-                      <span className="dropdown-item-desc">Proje fazlası ve kampanyalı seramik serileri</span>
-                    </div>
-                  </Link>
-
-                  <Link href="/ilham" className="luxury-dropdown-item" onClick={() => setActiveUtilityDropdown(null)}>
-                    <div className="dropdown-item-icon" style={{ background: 'rgba(168, 85, 247, 0.15)', color: '#a855f7' }}>
-                      <Sparkles size={14} />
-                    </div>
-                    <div className="dropdown-item-content">
-                      <div className="dropdown-title-row">
-                        <span className="dropdown-item-title">İlham Galerisi &amp; Trendler</span>
-                      </div>
-                      <span className="dropdown-item-desc">Mekân tasarımları ve mimari trendler</span>
-                    </div>
-                  </Link>
-
-                  <Link href="/ustalar" className="luxury-dropdown-item" onClick={() => setActiveUtilityDropdown(null)}>
-                    <div className="dropdown-item-icon" style={{ background: 'rgba(245, 158, 11, 0.15)', color: '#f59e0b' }}>
-                      <Wrench size={14} />
-                    </div>
-                    <div className="dropdown-item-content">
-                      <div className="dropdown-title-row">
-                        <span className="dropdown-item-title">Seramik Ustaları</span>
-                      </div>
-                      <span className="dropdown-item-desc">Bölgenizdeki onaylı uygulama ustaları</span>
-                    </div>
-                  </Link>
-
-                  <button 
-                    type="button"
-                    className="luxury-dropdown-item"
-                    onClick={() => { 
-                      setShowHowItWorksModal(true); 
-                      setHowItWorksActiveTab('customers'); 
-                      setActiveUtilityDropdown(null); 
-                    }}
-                  >
-                    <div className="dropdown-item-icon gold-icon" style={{ background: 'rgba(212, 175, 55, 0.15)', color: '#d4af37' }}>
-                      <HelpCircle size={14} />
-                    </div>
-                    <div className="dropdown-item-content">
-                      <div className="dropdown-title-row">
-                        <span className="dropdown-item-title">Nasıl Çalışır?</span>
-                        <span className="dropdown-item-badge gold-badge">Rehber</span>
-                      </div>
-                      <span className="dropdown-item-desc">3D stüdyo ve platform kullanım rehberi</span>
-                    </div>
-                  </button>
-
-                  <Link href="/hakkimizda" className="luxury-dropdown-item" onClick={() => setActiveUtilityDropdown(null)}>
-                    <div className="dropdown-item-icon">
-                      <Info size={14} />
-                    </div>
-                    <div className="dropdown-item-content">
-                      <div className="dropdown-title-row">
-                        <span className="dropdown-item-title">Hakkımızda</span>
-                      </div>
-                      <span className="dropdown-item-desc">SeramikBak vizyonu ve kurumsal bilgiler</span>
-                    </div>
-                  </Link>
-
-                  <Link href="/global-tanitim" className="luxury-dropdown-item" onClick={() => setActiveUtilityDropdown(null)}>
-                    <div className="dropdown-item-icon green-icon" style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#10b981' }}>
-                      <Globe size={14} />
-                    </div>
-                    <div className="dropdown-item-content">
-                      <div className="dropdown-title-row">
-                        <span className="dropdown-item-title">Global Export Hub</span>
-                        <span className="dropdown-item-badge green-badge">🌍 Global</span>
-                      </div>
-                      <span className="dropdown-item-desc">Uluslararası B2B seramik ihracatı ve lojistik</span>
-                    </div>
-                  </Link>
-                </div>
-              )}
-            </div>
-          </nav>
-
-          {/* Right Action Controls */}
-          <div className="luxury-header-actions">
-            {/* Location & Language */}
-            <HeaderLocationPicker 
-              userLocationName={userLocationName}
-              userCoords={userCoords}
-              onLocationChange={handleLocationChange}
-              onDetectLocation={detectUserLocation}
-              isLocating={isLocating}
-            />
-            <LanguageSelector />
-
-            {/* Favorites Icon */}
-            <button 
-              type="button" 
-              className="luxury-icon-circle-btn" 
-              onClick={() => { if(currentUser) { setShowFavoritesPanel(!showFavoritesPanel); } else { window.location.href = '/uyelik'; } }}
-              title="Favorilerim"
-            >
-              <HeartIcon size={16} fill={userFavorites.length > 0 ? '#d4af37' : 'none'} stroke={userFavorites.length > 0 ? '#d4af37' : 'currentColor'} />
-              {userFavorites.length > 0 && <span className="luxury-badge-count">{userFavorites.length}</span>}
-            </button>
-
-            {/* User Account / Giriş Yap */}
-            {currentUser ? (
-              <div className="user-menu-wrapper">
-                <button className="luxury-icon-circle-btn logged-in" onClick={() => setShowUserMenu(!showUserMenu)} title={currentUser.name}>
-                  <div className="user-avatar-mini" style={{ width: '22px', height: '22px', fontSize: '11px', background: '#d4af37', color: '#0f172a' }}>{currentUser.name.charAt(0).toUpperCase()}</div>
-                </button>
-                {showUserMenu && (
-                  <div className="user-dropdown-menu glass-panel" style={{ right: 0, top: '48px' }}>
-                    <div className="user-dropdown-header">
-                      <div className="user-dropdown-avatar">{currentUser.name.charAt(0).toUpperCase()}</div>
-                      <div>
-                        <div className="user-dropdown-name">{currentUser.name}</div>
-                        <div className="user-dropdown-email">{currentUser.email}</div>
-                      </div>
-                    </div>
-                    <button className="user-dropdown-item" onClick={() => { window.location.href = '/uyelik?tab=overview'; setShowUserMenu(false); }}>
-                      <Activity size={14} /> Panelim
-                    </button>
-                    <button className="user-dropdown-item" onClick={() => { setActiveTab('studio'); setShowUserMenu(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
-                      <Palette size={14} /> 3D Sanal Stüdyo
-                    </button>
-                    <button className="user-dropdown-item" onClick={() => { setShowFavoritesPanel(true); setShowUserMenu(false); }}>
-                      <HeartIcon size={14} /> Favorilerim ({userFavorites.length})
-                    </button>
-                    <button className="user-dropdown-item" onClick={() => { window.location.href = '/uyelik?tab=settings'; setShowUserMenu(false); }}>
-                      <Settings size={14} /> Hesap Ayarları
-                    </button>
-                    <div className="user-dropdown-divider" />
-                    <button className="user-dropdown-item logout-item" onClick={handleLogout}>
-                      <ArrowRight size={14} /> Çıkış Yap
-                    </button>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <Link
-                href="/uyelik"
-                className="header-login-btn"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  padding: '7px 13px',
-                  borderRadius: '10px',
-                  background: 'rgba(250, 249, 246, 0.08)',
-                  border: '1px solid rgba(250, 249, 246, 0.18)',
-                  color: '#FAF9F6',
-                  fontSize: '0.78rem',
-                  fontWeight: 700,
-                  textDecoration: 'none',
-                  whiteSpace: 'nowrap'
-                }}
-                title="Giriş Yap / Üye Ol"
-              >
-                <UserIcon size={14} />
-                <span className="header-login-label">Giriş Yap</span>
-              </Link>
-            )}
-
-            {/* Teklif Taleplerim (Quote Cart Drawer Trigger) */}
-            <button
-              type="button"
-              className="header-quote-cart-btn"
-              onClick={() => setShowQuoteCartDrawer(true)}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '7px',
-                padding: '7px 14px',
-                borderRadius: '10px',
-                background: 'linear-gradient(135deg, #B38E47 0%, #D4AF37 100%)',
-                border: 'none',
-                color: '#18181B',
-                fontSize: '0.78rem',
-                fontWeight: 800,
-                cursor: 'pointer',
-                whiteSpace: 'nowrap',
-                boxShadow: '0 4px 14px rgba(179, 142, 71, 0.25)'
-              }}
-              title="Teklif Taleplerim & Numune Sepeti"
-            >
-              <ShoppingBag size={15} />
-              <span className="header-quote-cart-label">Teklif Taleplerim</span>
-              {quoteCartItems.length > 0 && (
-                <span
-                  style={{
-                    background: '#18181B',
-                    color: '#F3E5AB',
-                    borderRadius: '999px',
-                    padding: '1px 6px',
-                    fontSize: '0.68rem',
-                    fontWeight: 900
-                  }}
-                >
-                  {quoteCartItems.length}
-                </span>
-              )}
-            </button>
-
-            {/* Mobile Hamburger Menu Button */}
-            <button 
-              type="button" 
-              className="luxury-hamburger-btn" 
-              onClick={() => setShowMobileMenu(!showMobileMenu)} 
-              aria-label="Menü"
-            >
-              <MenuIcon size={22} />
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Mobile Navigation Drawer */}
-      {showMobileMenu && (
-        <div className="mobile-menu-overlay" onClick={() => setShowMobileMenu(false)}>
-          <div className="mobile-menu-drawer glass-panel" onClick={(e) => e.stopPropagation()}>
-            <div className="mobile-menu-header">
-              <div className="mobile-menu-brand">
-                <div className="mobile-menu-logo">SB</div>
-                <div className="mobile-menu-brand-info">
-                  <span className="mobile-menu-brand-name">SeramikBak</span>
-                  <span className="mobile-menu-brand-tag">Dijital Showroom</span>
-                </div>
-              </div>
-              <button className="mobile-menu-close" onClick={() => setShowMobileMenu(false)} aria-label="Kapat">✕</button>
-            </div>
-            <div className="mobile-menu-nav">
-              {currentUser && (
-                <div className="mobile-user-card-box" style={{
-                  padding: '12px 14px',
-                  background: 'linear-gradient(135deg, rgba(212,175,55,0.12) 0%, rgba(15,23,42,0.7) 100%)',
-                  borderRadius: '14px',
-                  border: '1px solid rgba(212, 175, 55, 0.3)',
-                  marginBottom: '12px'
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
-                    <div style={{
-                      width: '38px',
-                      height: '38px',
-                      borderRadius: '50%',
-                      background: 'linear-gradient(135deg, #b38e47 0%, #d4af37 100%)',
-                      color: '#ffffff',
-                      fontWeight: '900',
-                      fontSize: '1rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      boxShadow: '0 4px 10px rgba(179,142,71,0.3)',
-                      flexShrink: 0
-                    }}>
-                      {currentUser.name.charAt(0).toUpperCase()}
-                    </div>
-                    <div style={{ overflow: 'hidden' }}>
-                      <div style={{ fontWeight: '800', fontSize: '0.9rem', color: 'var(--text-primary)', lineHeight: '1.2' }}>{currentUser.name}</div>
-                      <div style={{ fontSize: '0.73rem', color: 'var(--text-secondary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{currentUser.email}</div>
-                    </div>
-                  </div>
-                  <Link 
-                    href="/uyelik?tab=overview" 
-                    className="mobile-nav-link"
-                    onClick={() => setShowMobileMenu(false)}
-                    style={{
-                      textDecoration: 'none',
-                      background: 'linear-gradient(135deg, #b38e47 0%, #987532 100%)',
-                      color: '#ffffff',
-                      fontWeight: '800',
-                      justifyContent: 'center',
-                      borderRadius: '10px',
-                      padding: '9px 12px',
-                      boxShadow: '0 4px 10px rgba(179,142,71,0.25)'
-                    }}
-                  >
-                    <Activity size={16} />
-                    <span>🚀 Kullanıcı Paneline Git</span>
-                  </Link>
-                </div>
-              )}
-
-              {/* PWA / APK Mobile App Install Card */}
-              <div className="mobile-app-install-banner-card" style={{
-                padding: '12px 14px',
-                background: 'linear-gradient(135deg, rgba(212,175,55,0.15) 0%, rgba(15,23,42,0.85) 100%)',
-                borderRadius: '14px',
-                border: '1px solid rgba(212, 175, 55, 0.35)',
-                marginBottom: '12px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '8px'
-              }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <div style={{
-                    width: '36px',
-                    height: '36px',
-                    borderRadius: '10px',
-                    background: 'linear-gradient(135deg, #b38e47 0%, #d4af37 100%)',
-                    color: '#fff',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontWeight: '900',
-                    fontSize: '1rem',
-                    flexShrink: 0
-                  }}>
-                    📱
-                  </div>
-                  <div style={{ flex: 1, overflow: 'hidden' }}>
-                    <div style={{ fontWeight: '800', fontSize: '0.86rem', color: '#ffffff' }}>Mobil Uygulama (PWA / APK)</div>
-                    <div style={{ fontSize: '0.70rem', color: '#cbd5e1' }}>Tek dokunuşla ana ekrana ekleyin</div>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowMobileMenu(false);
-                    window.dispatchEvent(new CustomEvent('seramikbak:install-pwa'));
-                  }}
-                  style={{
-                    padding: '8px 12px',
-                    background: 'linear-gradient(135deg, #d4af37 0%, #b38e47 100%)',
-                    border: 'none',
-                    borderRadius: '8px',
-                    color: '#0f172a',
-                    fontWeight: '800',
-                    fontSize: '0.78rem',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '6px'
-                  }}
-                >
-                  <Smartphone size={14} />
-                  <span>Uygulamayı Cihaza Yükle</span>
-                </button>
-              </div>
-
-              <Link href="/" className="mobile-nav-link" style={{ textDecoration: 'none' }} onClick={() => { setActiveTab('search'); setShowMobileMenu(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
-                <HomeIcon size={16} />
-                <span style={{ fontWeight: '800' }}>Ana Sayfa</span>
-              </Link>
-              <button 
-                className={`mobile-nav-link ${activeTab === 'search' ? 'active' : ''}`} 
-                onClick={() => {
-                  setActiveTab('search');
-                  setShowMobileMenu(false);
-                  setTimeout(() => {
-                    const catEl = document.getElementById('popular-collections-section') || document.getElementById('catalog-results-section');
-                    if (catEl) catEl.scrollIntoView({ behavior: 'smooth' });
-                  }, 80);
-                }}
-              >
-                <Layers size={16} />
-                <span>Seramik Koleksiyonları</span>
-              </button>
-              <Link 
-                href="/mekanimda-gor"
-                className="mobile-nav-link"
-                style={{ textDecoration: 'none' }}
-                onClick={() => setShowMobileMenu(false)}
-              >
-                <Sparkles size={16} style={{ color: '#d4af37' }} />
-                <span style={{ color: '#d4af37', fontWeight: '800' }}>AI ile Tasarla</span>
-              </Link>
-              <button 
-                type="button"
-                className={`mobile-nav-link ${activeTab === 'studio' ? 'active' : ''}`}
-                onClick={() => { 
-                  setActiveTab('studio'); 
-                  setShowMobileMenu(false); 
-                  window.scrollTo({ top: 0, behavior: 'smooth' }); 
-                }}
-              >
-                <Palette size={16} />
-                <span>3D Sanal Stüdyo</span>
-              </button>
-              <button 
-                type="button"
-                className="mobile-nav-link"
-                onClick={() => {
-                  setActiveTab('search');
-                  setShowMobileMenu(false);
-                  setTimeout(() => {
-                    const brandsEl = document.getElementById('leading-brands-section');
-                    if (brandsEl) brandsEl.scrollIntoView({ behavior: 'smooth' });
-                  }, 80);
-                }}
-              >
-                <Building2 size={16} />
-                <span>Markalar</span>
-              </button>
-              <button 
-                className={`mobile-nav-link ${activeTab === 'dealers' ? 'active' : ''}`} 
-                onClick={() => { setActiveTab('dealers'); if(activeProduct) logInteraction('CLICK', activeProduct.id, activeProduct.brandId); setShowMobileMenu(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              >
-                <MapPin size={16} />
-                <span>Bayi Bul</span>
-              </button>
-              <button 
-                type="button"
-                className="mobile-nav-link"
-                onClick={() => {
-                  setShowMobileMenu(false);
-                  setShowQuoteCartDrawer(true);
-                }}
-              >
-                <ShoppingBag size={16} style={{ color: '#d4af37' }} />
-                <span style={{ fontWeight: '800' }}>Teklif Taleplerim ({quoteCartItems.length})</span>
-              </button>
-              <Link 
-                href="/global-tanitim"
-                className="mobile-nav-link"
-                onClick={() => setShowMobileMenu(false)}
-                style={{ textDecoration: 'none' }}
-              >
-                <Globe size={16} style={{ color: '#d4af37' }} />
-                <span style={{ color: '#d4af37', fontWeight: '800' }}>Global</span>
-              </Link>
-              <Link href="/outlet" className="mobile-nav-link outlet-link" onClick={() => setShowMobileMenu(false)}>
-                <Sparkles size={16} style={{ color: '#ef4444' }} />
-                <span style={{ color: '#ef4444', fontWeight: '800' }}>{t('outlet')}</span>
-                <span className="outlet-small-badge">Fırsat</span>
-              </Link>
-              <Link href="/ustalar" className="mobile-nav-link" onClick={() => setShowMobileMenu(false)}>
-                <Wrench size={16} style={{ color: '#b45309' }} />
-                <span style={{ color: '#b45309', fontWeight: '800' }}>{t('installers')}</span>
-              </Link>
-              <Link href="/ilham" className="mobile-nav-link" style={{ textDecoration: 'none' }} onClick={() => setShowMobileMenu(false)}>
-                <Sparkles size={16} />
-                <span>{t('inspiration')}</span>
-              </Link>
-              <Link href="/hakkimizda" className="mobile-nav-link" style={{ textDecoration: 'none' }} onClick={() => setShowMobileMenu(false)}>
-                <Info size={16} />
-                <span>{t('about')}</span>
-              </Link>
-              <button 
-                type="button"
-                className="mobile-nav-link" 
-                onClick={() => { 
-                  setShowMobileMenu(false); 
-                  setShowHowItWorksModal(true); 
-                  setHowItWorksActiveTab('customers'); 
-                }}
-                style={{ background: 'none', border: 'none', width: '100%', textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit', color: 'inherit', display: 'flex', alignItems: 'center', gap: '10px' }}
-              >
-                <HelpCircle size={16} style={{ color: 'var(--accent-gold, #d4af37)' }} />
-                <span>{t('howItWorks') || 'Nasıl Çalışır?'}</span>
-              </button>
-
-              <div className="mobile-menu-divider" />
-              
-              <Link href="/proje-talep" className="mobile-nav-link b2b-link" onClick={() => setShowMobileMenu(false)}>
-                <Building2 size={16} />
-                <span>{t('b2bQuotes')}</span>
-              </Link>
-              <Link href="/bayi" className="mobile-nav-link" onClick={() => setShowMobileMenu(false)}>
-                <UserIcon size={16} />
-                <span>{t('dealerPortal')}</span>
-              </Link>
-              <Link href="/marka" className="mobile-nav-link" onClick={() => setShowMobileMenu(false)}>
-                <TrendingUp size={16} />
-                <span>{t('brandPortal')}</span>
-              </Link>
-              <Link href="/mimar" className="mobile-nav-link" onClick={() => setShowMobileMenu(false)}>
-                <Compass size={16} style={{ color: '#d4af37' }} />
-                <span style={{ color: '#d4af37', fontWeight: '700' }}>Mimar Portalı (ArchStudio)</span>
-              </Link>
-              
-              <div className="mobile-menu-divider" />
-              
-              {currentUser ? (
-                <>
-                  <Link 
-                    href="/uyelik?tab=overview" 
-                    className="mobile-nav-link panel-link" 
-                    style={{ textDecoration: 'none', background: 'rgba(179, 142, 71, 0.1)', color: '#b38e47', fontWeight: '800', border: '1px solid rgba(179, 142, 71, 0.3)' }}
-                    onClick={() => setShowMobileMenu(false)}
-                  >
-                    <Activity size={16} />
-                    <span>Panelim / Hesabım</span>
-                  </Link>
-
-                  <button 
-                    className="mobile-nav-link fav-link" 
-                    onClick={() => { setShowFavoritesPanel(true); setShowMobileMenu(false); }}
-                  >
-                    <HeartIcon size={16} />
-                    <span>Favorilerim ({userFavorites.length})</span>
-                  </button>
-
-                  <Link 
-                    href="/uyelik?tab=settings" 
-                    className="mobile-nav-link" 
-                    style={{ textDecoration: 'none' }}
-                    onClick={() => setShowMobileMenu(false)}
-                  >
-                    <Settings size={16} />
-                    <span>Hesap Ayarları</span>
-                  </Link>
-
-                  <button className="mobile-nav-link logout-link" onClick={() => { handleLogout(); setShowMobileMenu(false); }}>
-                    <ArrowRight size={16} />
-                    <span>Çıkış Yap ({currentUser.name.split(' ')[0]})</span>
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button 
-                    className="mobile-nav-link fav-link" 
-                    onClick={() => { window.location.href = '/uyelik'; setShowMobileMenu(false); }}
-                  >
-                    <HeartIcon size={16} />
-                    <span>Favorilerim (0)</span>
-                  </button>
-                  <Link 
-                    href="/uyelik" 
-                    className="mobile-nav-link login-link" 
-                    style={{ textDecoration: 'none' }}
-                    onClick={() => setShowMobileMenu(false)}
-                  >
-                    <UserIcon size={16} />
-                    <span>Giriş Yap / Üye Ol</span>
-                  </Link>
-                </>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
+    <main className={`main-layout ${activeTab === "search" ? "sbh-shell" : ""}`}>
+      <HomeHeader
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        currentUser={currentUser}
+        userFavorites={userFavorites}
+        quoteCartItems={quoteCartItems}
+        showFavoritesPanel={showFavoritesPanel}
+        setShowFavoritesPanel={setShowFavoritesPanel}
+        setShowQuoteCartDrawer={setShowQuoteCartDrawer}
+        setShowHowItWorksModal={setShowHowItWorksModal}
+        handleLogout={handleLogout}
+        onScrollToSection={(id) => {
+          const el = document.getElementById(id);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }}
+      />
 
       {/* Main Content */}
       <div className="content-container">
         
         {/* TAB 1: SMART SEARCH & CATALOG */}
-        {activeTab === 'search' && (() => {
-          const langSlides = t('heroSlides');
-          const activeHeroSlides = Array.isArray(langSlides) && langSlides.length > 0 ? langSlides : heroSlides;
-          const currentHeroSlide = activeHeroSlides[heroSlideIndex % activeHeroSlides.length] || heroSlides[0];
-          const currentHeroBg = heroSlides[heroSlideIndex % heroSlides.length]?.bg || "/hero/luxury_bathroom.png";
+        {activeTab === "search" && (() => {
+          const clearAllCatalogFilters = () => {
+            setSelectedBrand("");
+            setSelectedColor("");
+            setSelectedFinish("");
+            setSelectedStyle("");
+            setSelectedArea("");
+            setSelectedSize("");
+            setSelectedRectified("");
+            setSelectedFrost("");
+            setSelectedSlipResistance("");
+            setSelectedThickness("");
+            setSelectedPeiRating("");
+            setSelectedIsPremium("");
+            setSearchQuery("");
+            setUploadedImagePreview(null);
+            setVisualSearchMatches(null);
+          };
+
+          const scrollToCatalog = () => {
+            catalogSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+          };
+
+          const applyPresetFilter = (preset) => {
+            clearAllCatalogFilters();
+            if (preset.area) setSelectedArea(preset.area);
+            if (preset.style) setSelectedStyle(preset.style);
+            if (preset.finish) setSelectedFinish(preset.finish);
+            if (preset.frost) setSelectedFrost(preset.frost);
+            if (preset.query) setSearchQuery(preset.query);
+            setTimeout(scrollToCatalog, 80);
+          };
 
           return (
-          <div className="search-portal animate-fade-in">
-            {/* REFERENCE LUXURY HERO + VITRIN + FILTER BAR + 5 ACTION CARDS + POPULAR COLORS */}
-            <LuxuryReferenceHero
-              visibleVitrinCards={visibleVitrinCards}
-              displayVitrinItems={displayVitrinItems}
-              vitrinIndex={vitrinIndex}
-              setVitrinIndex={setVitrinIndex}
-              handleVitrinItemClick={handleVitrinItemClick}
-              brands={brands}
-              selectedBrand={selectedBrand}
-              setSelectedBrand={setSelectedBrand}
-              selectedStyle={selectedStyle}
-              setSelectedStyle={setSelectedStyle}
-              selectedSize={selectedSize}
-              setSelectedSize={setSelectedSize}
-              selectedColor={selectedColor}
-              setSelectedColor={setSelectedColor}
-              searchQuery={searchQuery}
-              setSearchQuery={setSearchQuery}
-              searchSuggestions={searchSuggestions}
-              showSuggestions={showSuggestions}
-              setShowSuggestions={setShowSuggestions}
-              handleProductCardClick={handleProductCardClick}
-              handleVisualSearch={handleVisualSearch}
-              visualSearchLoading={visualSearchLoading}
-              weeklyProducts={weeklyProducts}
-              products={products}
-              setActiveTab={setActiveTab}
-              setShowHowItWorksModal={setShowHowItWorksModal}
-              onScrollToCatalog={() => catalogSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-            />
+            <div className="sbh-home">
+              <HomeHero
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+                searchSuggestions={searchSuggestions}
+                showSuggestions={showSuggestions}
+                setShowSuggestions={setShowSuggestions}
+                selectedStyle={selectedStyle}
+                setSelectedStyle={setSelectedStyle}
+                selectedSize={selectedSize}
+                setSelectedSize={setSelectedSize}
+                selectedArea={selectedArea}
+                setSelectedArea={setSelectedArea}
+                handleProductCardClick={handleProductCardClick}
+                handleVisualSearch={handleVisualSearch}
+                visualSearchLoading={visualSearchLoading}
+                onScrollToCatalog={scrollToCatalog}
+                setActiveTab={setActiveTab}
+                setShowHowItWorksModal={setShowHowItWorksModal}
+                searchInputRef={heroSearchInputRef}
+              />
 
-            {/* Collapsible Metraj & Maliyet Robotu Container */}
-            {showCalculatorWidget && (
-              <div ref={calculatorSectionRef} className="calculator-collapsible-wrapper animate-fade-in" style={{ maxWidth: 1280, margin: '20px auto', padding: '0 16px' }}>
-                <div className="calculator-wrapper-header">
-                  <div className="calc-header-left">
-                    <FileText size={18} style={{ color: 'var(--accent-gold)' }} />
-                    <h4>Akıllı Maliyet &amp; Metraj Robotu</h4>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setShowCalculatorWidget(false)}
-                    className="calc-close-btn"
-                  >
-                    Kapat ✕
-                  </button>
-                </div>
-                <TileCalculatorWidget
-                  onGoToDealers={(summary) => {
-                    try {
-                      localStorage.setItem('seramikbak_metraj_quote', JSON.stringify(summary));
-                    } catch (e) {}
-                  }}
-                />
-              </div>
-            )}
+              <HomeFeatureStrip
+                brandCount={liveStats.brandCount || brands.length}
+                productCount={liveStats.productCount || 0}
+              />
 
-            {/* SECTION 8: LİDER SERAMİK MARKALARI */}
-            <LeadingBrandsSection
-              brands={brands}
-              selectedBrand={selectedBrand}
-              onSelectBrand={(brandId) => {
-                setSelectedBrand(brandId);
-                setTimeout(() => {
-                  catalogSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }, 80);
-              }}
-            />
+              <HomeBrands
+                brands={brands}
+                selectedBrand={selectedBrand}
+                onSelectBrand={(brandId) => {
+                  setSelectedBrand(brandId);
+                  setTimeout(scrollToCatalog, 80);
+                }}
+              />
 
+              <HomeStyles onSelect={applyPresetFilter} />
 
-
-            {/* Haftanın Ürünleri Section */}
-            {weeklyProducts.length > 0 && (
-              <div className="weekly-products-section glass-panel" style={{ 
-                display: 'flex', 
-                flexDirection: 'column', 
-                gap: '16px', 
-                marginBottom: '32px',
-                padding: '24px',
-                background: 'var(--sb-surface, #FFFFFF)',
-                border: '1px solid var(--sb-border, #E5DED3)',
-                borderRadius: '22px'
-              }}>
-                <div className="weekly-products-header" style={{ 
-                  display: 'flex', 
-                  justifyContent: 'space-between', 
-                  alignItems: 'center', 
-                  borderBottom: '1px solid var(--border-color)', 
-                  paddingBottom: '16px' 
-                }}>
-                  <div className="weekly-header-title-wrapper" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <div className="weekly-header-icon" style={{ 
-                      background: 'rgba(179, 142, 71, 0.1)', 
-                      color: 'var(--accent-gold)', 
-                      padding: '8px', 
-                      borderRadius: '50%', 
-                      display: 'flex', 
-                      alignItems: 'center', 
-                      justifyContent: 'center',
-                      flexShrink: 0
-                    }}>
-                      <Flame size={20} fill="var(--accent-gold)" />
+              {showCalculatorWidget && (
+                <div ref={calculatorSectionRef} className="sbh-container" style={{ paddingTop: "16px", paddingBottom: "16px" }}>
+                  <div style={{ background: "#FFFFFF", border: "1px solid #E7DED2", borderRadius: "12px", padding: "24px" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
+                      <h3 style={{ margin: 0, fontFamily: "var(--font-title)", fontSize: "1.15rem" }}>Akıllı Maliyet &amp; Metraj Hesaplayıcı</h3>
+                      <button type="button" className="sbh-btn-bronze" style={{ height: "34px", padding: "0 14px", fontSize: "0.78rem" }} onClick={() => setShowCalculatorWidget(false)}>Kapat</button>
                     </div>
-                    <div style={{ minWidth: 0 }}>
-                      <h3 className="weekly-heading-title" style={{ fontSize: '1.2rem', fontWeight: '700', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        Haftanın En Popüler Ürünleri
-                      </h3>
-                      <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
-                        En çok tercih edilen ve öne çıkan popüler seramik modellerini keşfedin.
-                      </p>
-                    </div>
+                    <TileCalculatorWidget onGoToDealers={(summary) => { try { localStorage.setItem("seramikbak_metraj_quote", JSON.stringify(summary)); } catch (e) {} }} />
                   </div>
-                  <span className="weekly-badge" style={{ 
-                    fontSize: '0.62rem', 
-                    background: 'rgba(179,142,71,0.1)', 
-                    border: '1px solid var(--border-gold)', 
-                    color: 'var(--accent-gold)', 
-                    padding: '4px 10px', 
-                    borderRadius: '12px', 
-                    fontWeight: '700', 
-                    letterSpacing: '0.05em' 
-                  }}>ÖNE ÇIKANLAR</span>
                 </div>
+              )}
 
-                <div className="weekly-products-scroll-container" style={{ 
-                  display: 'flex', 
-                  gap: '20px', 
-                  overflowX: 'auto', 
-                  padding: '4px 4px 12px 4px'
-                }}>
-                  {weeklyProducts.map((p) => {
-                    const brandShort = p.brand?.name ? p.brand.name.split(' ')[0] : 'Seramik';
-                    return (
-                      <div 
-                        key={p.id} 
-                        className="weekly-product-card glass-panel" 
-                        style={{
-                          minWidth: '230px',
-                          width: '230px',
-                          borderRadius: 'var(--border-radius-md)',
-                          overflow: 'hidden',
-                          background: 'var(--sb-bg-primary, #F6F3EE)',
-                          border: '1px solid var(--sb-border, #E5DED3)',
-                          boxShadow: '0 4px 14px rgba(41, 40, 36, 0.05)',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          padding: '12px',
-                          gap: '10px',
-                          cursor: 'pointer'
-                        }} 
-                        onClick={() => handleProductCardClick(p)}
-                      >
-                        {/* Top Row: Brand name (NO PRICE) */}
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                          <span style={{ 
-                            fontSize: '0.68rem', 
-                            fontWeight: '700', 
-                            color: 'var(--text-secondary)',
-                            textTransform: 'uppercase',
-                            letterSpacing: '0.05em'
-                          }}>
-                            {brandShort}
-                          </span>
-                        </div>
-
-                        {/* Product Image */}
-                        <div style={{
-                          height: '130px',
-                          background: 'var(--sb-bg-secondary, #EAE5DC)',
-                          borderRadius: 'var(--border-radius-sm)',
-                          overflow: 'hidden',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          position: 'relative'
-                        }}>
-                          <img 
-                            src={p.imageUrl || getMatchingFallbackTexture(p)} 
-                            alt={p.name} 
-                            loading="lazy"
-                            decoding="async"
-                            referrerPolicy="no-referrer"
-                            onError={(e) => {
-                              const fb = getMatchingFallbackTexture(p);
-                              if (e.currentTarget.src !== window.location.origin + fb) {
-                                e.currentTarget.src = fb;
-                              }
-                            }}
-                            style={{
-                              width: '100%',
-                              height: '100%',
-                              objectFit: 'cover',
-                              transition: 'transform 0.3s ease'
-                            }}
-                            className="weekly-card-image"
-                          />
-                          {p.isPremium && (
-                            <span style={{
-                              position: 'absolute',
-                              top: '8px',
-                              right: '8px',
-                              background: 'var(--accent-gold)',
-                              color: '#ffffff',
-                              fontSize: '0.55rem',
-                              fontWeight: '700',
-                              padding: '2px 6px',
-                              borderRadius: '4px',
-                              boxShadow: '0 2px 5px rgba(0,0,0,0.1)'
-                            }}>
-                              PREMIUM
-                            </span>
-                          )}
-                        </div>
-
-                        {/* Info & Metadata */}
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                          <h4 style={{ 
-                            fontSize: '0.85rem', 
-                            fontWeight: '700', 
-                            color: 'var(--text-primary)', 
-                            margin: 0,
-                            whiteSpace: 'nowrap',
-                            overflow: 'hidden',
-                            textOverflow: 'ellipsis'
-                          }}>
-                            {p.name}
-                          </h4>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <span style={{ fontSize: '0.68rem', color: 'var(--text-secondary)' }}>
-                              {p.width}x{p.height} cm • {p.finish}
-                            </span>
-                            <span style={{ 
-                              fontSize: '0.65rem', 
-                              color: 'var(--sb-text-secondary, #77736B)',
-                              fontWeight: '600',
-                              background: 'var(--sb-bg-secondary, #EAE5DC)',
-                              padding: '2px 7px',
-                              borderRadius: '4px'
-                            }}>
-                              {p.style}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
+              <section className="sbh-container" style={{ paddingTop: 24, paddingBottom: 24 }}>
             {/* Main Layout: Left Sidebar + Results Grid */}
             <div className="main-search-and-results-layout" ref={catalogSectionRef} id="catalog-results-section">
               {/* Left Sidebar Filter Section */}
@@ -5607,29 +4789,38 @@ export default function Home() {
                 )}
               </div>
             </div>
+              </section>
 
-            {/* SECTION 10: YETKİLİ BAYİ AĞI */}
-            <AuthorizedDealerNetworkSection
-              brands={brands}
-              userLocationName={userLocationName}
-              onSelectCityAndOpenDealers={(cityName, brandId) => {
-                const cityObj = TURKEY_CITIES.find(c => c.name === cityName) || { name: cityName, lat: 41.0082, lng: 28.9784 };
-                handleLocationChange(cityObj.name, cityObj.lat, cityObj.lng);
-                if (brandId) {
-                  setLocatorBrandId(brandId);
-                }
-                setActiveTab('dealers');
-                fetchNearestDealers(brandId || locatorBrandId || '', cityObj.lat, cityObj.lng);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-            />
+              <HomeFinder
+                selectedSize={selectedSize}
+                setSelectedSize={setSelectedSize}
+                selectedColor={selectedColor}
+                setSelectedColor={setSelectedColor}
+                selectedFinish={selectedFinish}
+                setSelectedFinish={setSelectedFinish}
+                selectedArea={selectedArea}
+                setSelectedArea={setSelectedArea}
+                onScrollToCatalog={scrollToCatalog}
+              />
 
-            {/* SECTION 11: MİMARLAR VE PROFESYONELLER */}
-            <ArchitectsProfessionalsSection />
+              <HomeEcosystemShowcase />
 
-            {/* SECTION 9, 13 & 15: NASIL ÇALIŞIR, GÜVEN & SIKÇA SORULAN SORULAR (TRUST & FAQ SCHEMA) */}
-            <HomeTrustFaqSection onNavigateToStudio={() => { setActiveTab('studio'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
-          </div>
+              <HomeDealerFinder
+                brands={brands}
+                userLocationName={userLocationName}
+                onOpenDealers={(cityName) => {
+                  const cityObj = TURKEY_CITIES.find(c => c.name === cityName) || { name: cityName, lat: 41.0082, lng: 28.9784 };
+                  handleLocationChange(cityObj.name, cityObj.lat, cityObj.lng);
+                  setActiveTab("dealers");
+                  fetchNearestDealers(locatorBrandId || "", cityObj.lat, cityObj.lng);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+              />
+
+              <HomeProSection />
+
+              <HomeFaq />
+            </div>
           );
         })()}
 
@@ -8256,97 +7447,13 @@ export default function Home() {
 
 
       {/* Premium Modern Footer Section */}
-      <footer
-        className="site-footer"
-        style={{
-          padding: '36px 24px 22px',
-          marginTop: '36px'
+      <HomeFooter
+        setActiveTab={setActiveTab}
+        onScrollToSection={(id) => {
+          const el = document.getElementById(id);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
         }}
-      >
-        <div
-          style={{
-            maxWidth: '1280px',
-            margin: '0 auto',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
-            gap: '24px',
-            paddingBottom: '22px',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.08)'
-          }}
-        >
-          {/* Brand */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <div className="footer-logo" onClick={() => setActiveTab('search')} style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
-              <div className="logo-icon">SB</div>
-              <span className="logo-text">Seramik<span style={{ color: 'var(--accent-gold)' }}>Bak</span></span>
-            </div>
-            <p style={{ fontSize: '0.78rem', lineHeight: '1.55', color: '#94a3b8', margin: 0, maxWidth: '280px' }}>
-              Türkiye&apos;nin seramik arama, 3D görselleştirme ve yetkili bayi teklif platformu.
-            </p>
-            <div className="footer-socials" style={{ marginTop: '2px' }}>
-              <a href="mailto:destek@seramikbak.com" className="social-icon-btn" title="E-Posta"><Mail size={14} /></a>
-              <a href="tel:08501234567" className="social-icon-btn" title="Telefon"><Phone size={14} /></a>
-              <a href="https://wa.me/908501234567" target="_blank" rel="noopener noreferrer" className="social-icon-btn" title="WhatsApp"><MessageSquare size={14} /></a>
-            </div>
-          </div>
-
-          {/* Keşfet */}
-          <div className="footer-col">
-            <h4 style={{ marginBottom: '10px', fontSize: '0.82rem' }}>Keşfet</h4>
-            <ul style={{ gap: '6px', fontSize: '0.8rem' }}>
-              <li><a href="#" onClick={(e) => { e.preventDefault(); setActiveTab('studio'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>3D Sanal Stüdyo</a></li>
-              <li><Link href="/mekanimda-gor">AI ile Mekânımı Tasarla</Link></li>
-              <li><Link href="/bayiler">Yetkili Bayiler</Link></li>
-              <li><Link href="/outlet">Outlet &amp; Fırsatlar</Link></li>
-            </ul>
-          </div>
-
-          {/* Portallar */}
-          <div className="footer-col">
-            <h4 style={{ marginBottom: '10px', fontSize: '0.82rem' }}>Portallar</h4>
-            <ul style={{ gap: '6px', fontSize: '0.8rem' }}>
-              <li><Link href="/bayi">Bayi Portalı</Link></li>
-              <li><Link href="/marka">Marka Portalı (Ücretsiz)</Link></li>
-              <li><Link href="/mimar">Mimar Portalı</Link></li>
-              <li><Link href="/proje-talep">Proje Teklif Talebi</Link></li>
-            </ul>
-          </div>
-
-          {/* Kurumsal */}
-          <div className="footer-col">
-            <h4 style={{ marginBottom: '10px', fontSize: '0.82rem' }}>Kurumsal &amp; Yasal</h4>
-            <ul style={{ gap: '6px', fontSize: '0.8rem' }}>
-              <li><Link href="/hakkimizda">Hakkımızda</Link></li>
-              <li><Link href="/iletisim">İletişim</Link></li>
-              <li><Link href="/yasal?tab=kvkk">KVKK &amp; Gizlilik</Link></li>
-              <li><Link href="/yasal?tab=kullanim">Kullanım Koşulları</Link></li>
-              <li><Link href="/yasal/hak-ihlali-bildirimi">Hak İhlali Bildirimi</Link></li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Compact Bottom Legal & Copyright Bar */}
-        <div
-          style={{
-            maxWidth: '1280px',
-            margin: '16px auto 0',
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '10px',
-            fontSize: '0.73rem',
-            color: '#94a3b8',
-            lineHeight: '1.5'
-          }}
-        >
-          <span>© 2026 SeramikBak. Tüm hakları saklıdır.</span>
-          <span style={{ maxWidth: '760px' }}>
-            Marka adları, logolar ve ürün görselleri ilgili hak sahiplerine aittir; SeramikBak bağımsız bir platformdur. Hak ihlali için{' '}
-            <Link href="/yasal/hak-ihlali-bildirimi" style={{ color: '#d4af37', textDecoration: 'underline' }}>bildirim formu</Link>.
-          </span>
-        </div>
-      </footer>
+      />
 
       {/* COMPARISON STICKY BAR */}
       {comparedProducts.length > 0 && (

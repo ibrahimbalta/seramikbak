@@ -147,7 +147,7 @@ const nextConfig = {
           },
           {
             key: 'Content-Security-Policy',
-            value: "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://accounts.google.com https://apis.google.com https://translate.google.com https://translate.googleapis.com; frame-src 'self' https: https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com https://translate.googleapis.com; img-src 'self' data: blob: https: https://*.googleusercontent.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https: https://accounts.google.com https://translate.google.com https://translate.googleapis.com; worker-src 'self' blob:; frame-ancestors *;",
+            value: "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://accounts.google.com https://apis.google.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; frame-src 'self' https: https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com https://translate.googleapis.com https://www.gstatic.com; img-src 'self' data: blob: https: http://translate.google.com https://*.googleusercontent.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https: https://accounts.google.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; worker-src 'self' blob:; frame-ancestors *;",
           },
           {
             key: 'Access-Control-Allow-Origin',
@@ -193,7 +193,7 @@ const nextConfig = {
           },
           {
             key: 'Content-Security-Policy',
-            value: "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://accounts.google.com https://apis.google.com https://translate.google.com https://translate.googleapis.com; frame-src 'self' https: https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com https://translate.googleapis.com; img-src 'self' data: blob: https: https://*.googleusercontent.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https: https://accounts.google.com https://translate.google.com https://translate.googleapis.com; worker-src 'self' blob:; frame-ancestors 'self';",
+            value: "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://accounts.google.com https://apis.google.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; frame-src 'self' https: https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com https://translate.googleapis.com https://www.gstatic.com; img-src 'self' data: blob: https: http://translate.google.com https://*.googleusercontent.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https: https://accounts.google.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; worker-src 'self' blob:; frame-ancestors 'self';",
           },
         ],
       },
