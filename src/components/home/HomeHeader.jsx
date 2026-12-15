@@ -102,6 +102,29 @@ export default function HomeHeader({
             </div>
 
             <div className="sbh-topbar-right">
+              <Link
+                href="/bayi"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  padding: '3px 10px',
+                  borderRadius: '999px',
+                  background: 'rgba(181, 139, 53, 0.2)',
+                  border: '1px solid rgba(227, 195, 118, 0.45)',
+                  color: '#E3C376',
+                  fontSize: '0.72rem',
+                  fontWeight: 700,
+                  textDecoration: 'none',
+                  whiteSpace: 'nowrap'
+                }}
+              >
+                <Store size={12} />
+                <span>Bayi Ol</span>
+              </Link>
+
+              <span className="sbh-topbar-sep" aria-hidden="true" />
+
               {/* Portallar Dropdown */}
               <div ref={proRef} style={{ position: 'relative' }}>
                 <button

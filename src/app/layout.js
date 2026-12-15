@@ -1,6 +1,7 @@
 import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import "@/components/home/sb-home.css";
+import "./mobile-app.css";
 
 const outfit = Outfit({
   subsets: ["latin"],

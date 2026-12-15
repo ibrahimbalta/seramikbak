@@ -1,0 +1,255 @@
+/* ==========================================================================
+   SERAMİKBAK — GLOBAL MOBILE APP EXPERIENCE (ALL PAGES & PORTALS)
+   Ensures native-app symmetry, thumb-friendly touch targets, zero horizontal
+   overflow, and crisp visual rhythm across every route (<= 768px).
+   ========================================================================== */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 768px) {
+  /* 1. Strict viewport safety — zero horizontal wobble on any route */
+  html,
+  body {
+    overflow-x: clip !important;
+    max-width: 100vw !important;
+  }
+
+  /* 2. Prevent iOS Safari input auto-zoom & ensure comfortable touch ergonomics */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="password"],
+  input[type="search"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Hide noisy horizontal scrollbars on swipeable mobile pill strips */
+  .sbh-chips-row,
+  .sbh-brands-marquee,
+  .ustalar-city-pills,
+  .ustalar-category-pills,
+  .outlet-filter-bar,
+  .sb-tab-switcher,
+  .mobile-scroll-row {
+    scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sbh-chips-row::-webkit-scrollbar,
+  .sbh-brands-marquee::-webkit-scrollbar,
+  .ustalar-city-pills::-webkit-scrollbar,
+  .ustalar-category-pills::-webkit-scrollbar,
+  .outlet-filter-bar::-webkit-scrollbar,
+  .sb-tab-switcher::-webkit-scrollbar,
+  .mobile-scroll-row::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  /* 3. Native-App Bottom Navigation Bar Symmetry */
+  .mobile-bottom-nav {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    align-items: center !important;
+    height: calc(62px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 4px 8px env(safe-area-inset-bottom, 4px) !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+    border-top: 1px solid #E2E8F0 !important;
+    box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08) !important;
+  }
+
+  .mobile-bottom-nav .mobile-nav-item {
+    min-width: 0 !important;
+    width: 100% !important;
+    height: 50px !important;
+    border-radius: 12px !important;
+    padding: 4px 2px !important;
+    gap: 3px !important;
+  }
+
+  /* 4. Native Bottom-Sheet Modals on Mobile */
+  .modal-overlay {
+    align-items: flex-end !important;
+    padding: 0 !important;
+  }
+
+  .detail-modal-content-premium {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    max-height: 92dvh !important;
+    border-radius: 20px 20px 0 0 !important;
+    border-bottom: none !important;
+  }
+
+  .detail-modal-content-premium .modal-header {
+    padding: 16px 16px !important;
+  }
+
+  .detail-modal-content-premium .detail-modal-header-title h3 {
+    font-size: 1.08rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .detail-modal-content-premium .detail-modal-body {
+    padding: 14px 14px calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 16px !important;
+  }
+
+  .detail-modal-content-premium .detail-hero-actions-grid,
+  .detail-modal-content-premium .detail-secondary-actions-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+
+  .detail-modal-content-premium .detail-specs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .detail-modal-content-premium .calc-inputs-row {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+
+  .detail-modal-content-premium .calc-res-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+
+  /* 5. Subpage Header Symmetry (/ustalar, /outlet, /bayiler, /proje-talep, /global-tanitim) */
+  .ustalar-app-header,
+  .outlet-header,
+  .gt-header-bar {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 100 !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    backdrop-filter: blur(14px) !important;
+    border-bottom: 1px solid #E2E8F0 !important;
+  }
+
+  .ustalar-header-inner,
+  .outlet-header-container,
+  .gt-header-content {
+    padding: 10px 14px !important;
+    gap: 10px !important;
+    min-height: 58px !important;
+    flex-wrap: nowrap !important;
+  }
+
+  .ustalar-header-inner .header-cross-link,
+  .ustalar-header-inner .brand-subtitle,
+  .outlet-header .brand-badge {
+    display: none !important;
+  }
+
+  .ustalar-header-reg-btn {
+    padding: 8px 12px !important;
+    font-size: 0.74rem !important;
+    white-space: nowrap !important;
+    border-radius: 10px !important;
+  }
+
+  /* /bayiler mobile spacing & symmetry */
+  .bayiler-page-root .header-container,
+  .bayiler-page-root .filter-container,
+  .bayiler-page-root .metraj-banner-container {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  .bayiler-header h1 {
+    font-size: 1.55rem !important;
+    line-height: 1.2 !important;
+  }
+
+  /* /proje-talep mobile card & tabs */
+  .sb-portal-layout {
+    padding: 12px 10px calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .sb-portal-card {
+    padding: 18px 14px !important;
+    border-radius: 16px !important;
+  }
+
+  .sb-portal-title {
+    font-size: 1.35rem !important;
+    line-height: 1.22 !important;
+  }
+
+  .sb-tab-switcher {
+    display: flex !important;
+    overflow-x: auto !important;
+    gap: 6px !important;
+    padding: 4px !important;
+  }
+
+  .sb-tab-btn {
+    flex: 1 0 auto !important;
+    white-space: nowrap !important;
+    font-size: 0.78rem !important;
+    padding: 9px 12px !important;
+  }
+
+  /* /outlet & /ustalar mobile container symmetry */
+  .ustalar-page-root main,
+  .outlet-root-layout main,
+  .gt-main-container {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  /* 6. Universal Mobile Symmetry for Tables & Multi-Col Forms */
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 7. Clean Mobile Footer Spacing */
+  .sbh-footer {
+    padding: 36px 0 calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .sbh-footer-grid {
+    gap: 24px !important;
+  }
+
+  /* 8. Product Card Mobile Touch Clarity */
+  .sbh-home .product-card-new .card-text-details-new {
+    padding: 10px !important;
+  }
+
+  .sbh-home .product-card-new .card-title-new {
+    font-size: 0.82rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .sbh-home .product-card-new .card-specs-new {
+    font-size: 0.7rem !important;
+  }
+
+  /* 9. Cookie Banner Mobile Fit (never collides with bottom nav) */
+  .cookie-banner-container,
+  [class*="cookie-banner"] {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    max-width: calc(100vw - 20px) !important;
+    border-radius: 14px !important;
+  }
+}

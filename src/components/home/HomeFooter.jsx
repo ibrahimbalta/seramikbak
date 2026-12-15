@@ -72,34 +72,50 @@ export default function HomeFooter({ setActiveTab, onScrollToSection }) {
                 className="logo-icon notranslate"
                 translate="no"
                 style={{
-                  width: '36px',
-                  height: '36px',
-                  background: 'linear-gradient(135deg, #252522 0%, #3A3832 100%)',
-                  border: '1.5px solid #d4af37',
+                  width: '40px',
+                  height: '40px',
+                  background: 'linear-gradient(135deg, #1E293B 0%, #0F172A 100%)',
+                  border: '1.5px solid #B58B35',
                   borderRadius: '10px',
                   color: '#FFFFFF',
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   fontFamily: 'var(--font-title)',
-                  fontSize: '0.92rem',
-                  fontWeight: 900
+                  fontSize: '0.96rem',
+                  fontWeight: 900,
+                  boxShadow: '0 4px 12px rgba(0, 0, 0, 0.25)'
                 }}
               >
                 SB
               </span>
-              <span
-                className="notranslate"
-                translate="no"
-                style={{
-                  fontFamily: 'var(--font-title)',
-                  fontSize: '1.22rem',
-                  fontWeight: 900,
-                  color: '#FFFFFF',
-                  letterSpacing: '-0.02em'
-                }}
-              >
-                Seramik<span style={{ color: '#d4af37' }}>Bak</span>
+              <span style={{ display: 'flex', flexDirection: 'column', textAlign: 'left', gap: '2px' }}>
+                <span
+                  className="notranslate"
+                  translate="no"
+                  style={{
+                    fontFamily: 'var(--font-title)',
+                    fontSize: '1.22rem',
+                    fontWeight: 800,
+                    color: '#FFFFFF',
+                    letterSpacing: '-0.02em',
+                    lineHeight: 1.1
+                  }}
+                >
+                  Seramik<span style={{ color: '#E3C376' }}>Bak</span>
+                </span>
+                <span
+                  style={{
+                    fontSize: '0.58rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.07em',
+                    textTransform: 'uppercase',
+                    color: '#E3C376',
+                    lineHeight: 1.1
+                  }}
+                >
+                  TÜRKİYE&apos;NİN SERAMİK ARAMA MOTORU
+                </span>
               </span>
             </button>
 

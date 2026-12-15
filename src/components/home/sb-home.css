@@ -2183,3 +2183,242 @@
     right: 12px !important;
   }
 }
+
+/* ==========================================================================
+   B2B DEALER VALUE PROPOSITION SECTION (CRISP LIGHT EXECUTIVE + GOLD)
+   ========================================================================== */
+.sbh-pitch-shell {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-top: 4px solid #B58B35;
+  border-radius: 16px;
+  padding: 34px 32px 24px;
+  color: #0F172A;
+  box-shadow: 0 10px 32px rgba(15, 23, 42, 0.045);
+}
+
+.sbh-pitch-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+.sbh-pitch-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(181, 139, 53, 0.1);
+  border: 1px solid rgba(181, 139, 53, 0.32);
+  color: #987226;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+
+.sbh-pitch-title {
+  font-family: var(--font-title);
+  font-size: clamp(1.42rem, 2.4vw, 1.98rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #0F172A;
+  margin: 0 0 10px 0;
+}
+
+.sbh-pitch-title span {
+  color: #B58B35;
+}
+
+.sbh-pitch-sub {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0;
+  max-width: 620px;
+}
+
+.sbh-pitch-cta-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 248px;
+}
+
+.sbh-pitch-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  color: #0F172A;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.sbh-pitch-secondary-btn:hover {
+  background: #FFFFFF;
+  border-color: #B58B35;
+}
+
+.sbh-pitch-phone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #475569;
+  text-decoration: none;
+  margin-top: 2px;
+}
+
+.sbh-pitch-phone:hover {
+  color: #0F172A;
+}
+
+.sbh-pitch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sbh-pitch-card {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sbh-pitch-card:hover {
+  border-color: #B58B35;
+  background: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+
+.sbh-pitch-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sbh-pitch-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  color: #B58B35;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.sbh-pitch-num {
+  font-family: var(--font-title);
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #CBD5E1;
+  letter-spacing: 0.08em;
+}
+
+.sbh-pitch-card-title {
+  font-family: var(--font-title);
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.sbh-pitch-card-desc {
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #475569;
+  margin: 0;
+}
+
+.sbh-pitch-footer {
+  margin-top: 22px;
+  padding: 16px 18px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.sbh-pitch-checks {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.sbh-pitch-checks span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sbh-pitch-kiosk-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #B58B35;
+  text-decoration: none;
+}
+
+.sbh-pitch-kiosk-link:hover {
+  color: #987226;
+  text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+  .sbh-pitch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .sbh-pitch-shell {
+    padding: 22px 16px 20px;
+    border-radius: 14px;
+  }
+  .sbh-pitch-cta-box {
+    width: 100%;
+    min-width: 0;
+  }
+  .sbh-pitch-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .sbh-pitch-checks {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

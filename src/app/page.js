@@ -98,6 +98,7 @@ import HomeStyles from '@/components/home/HomeStyles';
 import HomeFinder from '@/components/home/HomeFinder';
 import HomeEcosystemShowcase from '@/components/home/HomeEcosystemShowcase';
 import HomeDealerFinder from '@/components/home/HomeDealerFinder';
+import HomeDealerValueSection from '@/components/home/HomeDealerValueSection';
 import HomeProSection from '@/components/home/HomeProSection';
 import HomeFaq from '@/components/home/HomeFaq';
 import HomeFooter from '@/components/home/HomeFooter';
@@ -4816,6 +4817,8 @@ export default function Home() {
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
               />
+
+              <HomeDealerValueSection />
 
               <HomeProSection />
 
