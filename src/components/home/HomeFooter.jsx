@@ -184,7 +184,7 @@ export default function HomeFooter({ setActiveTab, onScrollToSection }) {
                   Seramik Bul
                 </button>
               </li>
-              <li><Link href="/marka" className="sbh-footer-link">Markalar</Link></li>
+              <li><Link href="/markalar" className="sbh-footer-link">Markalar</Link></li>
               <li>
                 <button
                   type="button"

@@ -24,7 +24,7 @@ export default function HomeBrands({ brands = [], selectedBrand = '', onSelectBr
         <div className="sbh-sec-head">
           <h2 className="sbh-sec-title">Öne Çıkan Markalar</h2>
           <span className="sbh-sec-line" aria-hidden="true" />
-          <Link href="/marka" className="sbh-sec-link">
+          <Link href="/markalar" className="sbh-sec-link">
             <span>Tüm Markaları Gör</span>
             <ArrowRight size={14} />
           </Link>
